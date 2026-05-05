@@ -1,0 +1,21 @@
+export type Product = {
+  id: string;
+  name?: string;
+  variant?: string;
+  collection?: string;
+  price: number;
+  hours?: number;
+  hex: string;
+  tags: string[];
+  featured?: boolean;
+  desc: string;
+  mat: string;
+  img1?: string;
+  img2?: string;
+  n?: string;
+  v?: string;
+  col?: string;
+  h?: number;
+  imgs?: string[];
+  feat?: boolean;
+};
