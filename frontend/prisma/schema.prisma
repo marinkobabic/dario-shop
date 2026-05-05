@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Product {
+  id         String   @id
+  name       String
+  variant    String
+  collection String
+  price      Int
+  img1       String
+  img2       String
+  hex        String
+  hours      Int
+  tags       String   @default("[]")
+  featured   Boolean  @default(false)
+  desc       String
+  mat        String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

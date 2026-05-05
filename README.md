@@ -1,7 +1,7 @@
 B.bags Application
 ==================
 
-Standalone Next.js application for the B.bags storefront, admin panel, and catalog API.
+Standalone Next.js application for the B.bags storefront, admin panel, and catalog API. Product data is stored locally in SQLite through Prisma.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ Standalone Next.js application for the B.bags storefront, admin panel, and catal
 ./start.sh
 ```
 
-The script installs frontend dependencies when `node_modules` is missing and starts the Next.js dev server on one port. Use `PORT=3000 ./start.sh` if you want a different port.
+The script installs frontend dependencies when `node_modules` is missing, prepares the local SQLite database, seeds the built-in products when the database is empty, and starts the Next.js dev server on one port. Use `PORT=3000 ./start.sh` if you want a different port.
 
 Open:
 
@@ -21,6 +21,12 @@ Default local admin credentials are `Admin` / `Admin123`. Override them with
 
 The public shop reads `GET /api/catalog`. Admin product management uses protected
 routes under `/api/admin/*`.
+
+Images stay on disk by default in `frontend/public/images/products`. Override
+that path from `frontend/.env` with `PRODUCT_IMAGE_DIR`; relative paths resolve
+from `frontend/`, and absolute paths are also supported. Product records store
+image references; uploaded image files should continue to live on disk locally,
+or in object storage for production.
 
 ## Production preview
 
@@ -64,5 +70,5 @@ If the API is hosted on a different origin than the frontend, build with
 
 Shop translations live in `frontend/src/i18n/shop/*.json`. Checkout and contact
 submission are still demo implementations and need backend services before real
-commerce use. Local admin product edits are stored in `frontend/.data`; use a
-durable database or object storage before deploying real product management.
+commerce use. Local admin product edits are stored in `frontend/.data/bbags.db`;
+use a managed database before deploying real product management.

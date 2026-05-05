@@ -10,11 +10,11 @@ function unauthorized() {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 }
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   if (!isAdminAuthorized(request.headers)) {
     return unauthorized();
   }
-  return NextResponse.json({ products: readProducts() });
+  return NextResponse.json({ products: await readProducts() });
 }
 
 export async function PUT(request: Request) {
@@ -29,7 +29,7 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Expected a products array" }, { status: 400 });
     }
     await writeProducts(products);
-    return NextResponse.json({ products: readProducts() });
+    return NextResponse.json({ products: await readProducts() });
   } catch (error) {
     return NextResponse.json(
       {

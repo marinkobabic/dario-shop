@@ -11,3 +11,4 @@ frontend/dist/
 frontend/.next/
 frontend/.npm-cache/
 frontend/.data/
+frontend/src/generated/prisma/
