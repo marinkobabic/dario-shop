@@ -1,5 +1,6 @@
+import "server-only";
+
 import { timingSafeEqual } from "node:crypto";
-import type { IncomingMessage } from "node:http";
 import { serverConfig } from "./config";
 
 type Credentials = {
@@ -26,8 +27,8 @@ export function createAdminSession() {
   return { token: serverConfig.admin.token };
 }
 
-export function isAdminAuthorized(req: IncomingMessage) {
-  const authorization = req.headers.authorization || "";
+export function isAdminAuthorized(headers: Headers) {
+  const authorization = headers.get("authorization") || "";
   const [scheme, token] = authorization.split(" ");
   return scheme === "Bearer" && typeof token === "string" && safeEqual(token, serverConfig.admin.token);
 }

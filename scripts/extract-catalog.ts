@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const shopPath = path.join(root, "frontend/src/apps/ShopApp.tsx");
-const catalogPath = path.join(root, "server/data/products.generated.ts");
+const catalogPath = path.join(root, "frontend/src/server/data/products.generated.ts");
 
 function sliceBlock(source: string, startMarker: string, endMarker: string) {
   const start = source.indexOf(startMarker);

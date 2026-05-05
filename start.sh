@@ -4,12 +4,9 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FRONTEND_DIR="$ROOT_DIR/frontend"
 PORT="${PORT:-5173}"
-API_PORT="${API_PORT:-3001}"
-APP_PORT="${APP_PORT:-3000}"
-TSX_BIN="$FRONTEND_DIR/node_modules/.bin/tsx"
-API_PID=""
-FRONTEND_PID=""
+APP_PORT="${APP_PORT:-$PORT}"
 APP_PID=""
+ACTIVE_PORT=""
 
 kill_port() {
   local port="$1"
@@ -38,22 +35,7 @@ kill_port() {
   fi
 }
 
-cleanup_dev() {
-  trap - EXIT INT TERM
-
-  if [ -n "$FRONTEND_PID" ]; then
-    kill "$FRONTEND_PID" 2>/dev/null || true
-  fi
-  if [ -n "$API_PID" ]; then
-    kill "$API_PID" 2>/dev/null || true
-  fi
-
-  wait "$FRONTEND_PID" "$API_PID" 2>/dev/null || true
-  kill_port "$PORT" "Frontend"
-  kill_port "$API_PORT" "API"
-}
-
-cleanup_prod() {
+cleanup() {
   trap - EXIT INT TERM
 
   if [ -n "$APP_PID" ]; then
@@ -61,7 +43,9 @@ cleanup_prod() {
   fi
 
   wait "$APP_PID" 2>/dev/null || true
-  kill_port "$APP_PORT" "App"
+  if [ -n "$ACTIVE_PORT" ]; then
+    kill_port "$ACTIVE_PORT" "App"
+  fi
 }
 
 cd "$FRONTEND_DIR"
@@ -72,21 +56,17 @@ fi
 
 if [ "${1:-}" = "--prod" ]; then
   npm run build
-  cd "$ROOT_DIR"
+  ACTIVE_PORT="$APP_PORT"
   kill_port "$APP_PORT" "App"
-  trap cleanup_prod EXIT INT TERM
-  PORT="$APP_PORT" "$TSX_BIN" server/index.ts &
+  trap cleanup EXIT INT TERM
+  HOSTNAME=0.0.0.0 PORT="$APP_PORT" npm run start &
   APP_PID=$!
   wait "$APP_PID"
 else
-  cd "$ROOT_DIR"
-  kill_port "$API_PORT" "API"
-  kill_port "$PORT" "Frontend"
-  API_PORT="$API_PORT" "$TSX_BIN" server/index.ts --api-only &
-  API_PID=$!
-  trap cleanup_dev EXIT INT TERM
-  cd "$FRONTEND_DIR"
-  npm run dev -- --host 0.0.0.0 --port "$PORT" --strictPort &
-  FRONTEND_PID=$!
-  wait "$FRONTEND_PID"
+  ACTIVE_PORT="$PORT"
+  kill_port "$PORT" "App"
+  trap cleanup EXIT INT TERM
+  npm run dev -- --hostname 0.0.0.0 --port "$PORT" &
+  APP_PID=$!
+  wait "$APP_PID"
 fi

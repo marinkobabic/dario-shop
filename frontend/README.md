@@ -1,15 +1,15 @@
 # B.bags Frontend
 
-Standalone TypeScript React application for the B.bags storefront and admin panel.
+Standalone Next.js application for the B.bags storefront, admin panel, and catalog API.
 
 ## Routes
 
 - Storefront: `/`
-- Admin: `/admin` or `#/admin`
+- Admin: `/admin`
 
 Default local admin credentials are `Admin / Admin123`. Configure
-`ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_API_TOKEN` on the API server
-before exposing admin routes.
+`ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_API_TOKEN` before exposing admin
+routes.
 
 ## Development
 
@@ -19,11 +19,13 @@ npm run dev
 ```
 
 For the full local stack with the catalog API, run `../start.sh` from the repo root.
+The Next server owns both the UI and `/api/*` routes, so no separate API process
+is needed.
 
-Use `VITE_API_BASE_URL` when the API is served from a different origin:
+Use `NEXT_PUBLIC_API_BASE_URL` when the API is served from a different origin:
 
 ```bash
-VITE_API_BASE_URL=https://your-api.example.com npm run build
+NEXT_PUBLIC_API_BASE_URL=https://your-api.example.com npm run build
 ```
 
 ## Design System
@@ -36,17 +38,17 @@ classes live in `src/styles.css`.
 
 ```bash
 npm run build
-npm run preview
+npm run start
 ```
 
-The production assets are emitted to `dist`. The repo root `../start.sh --prod`
-builds these assets and serves them with the TypeScript Node API.
+The `postbuild` script copies public/static assets into the standalone output.
+Set `PORT` and `HOSTNAME` when running `npm run start`, or use
+`../start.sh --prod` from the repo root.
 
 ## Deployment Notes
 
-The storefront can run as a static SPA on Netlify, Vercel, Cloudflare Pages,
-GitHub Pages, or any static host. For direct `/admin` URLs, configure the host
-to serve `index.html` for unknown routes. `#/admin` works without a rewrite.
+Deploy this app to a Node-capable Next.js host when admin product editing is
+needed, because the protected catalog API runs in Next route handlers.
 
 Built-in product images live in `public/images/products` and are referenced by
 `src/data/productImages.ts`, so they are served as static assets instead of being
@@ -56,6 +58,6 @@ Shop translations live in `src/i18n/shop/*.json`. Public shop reads use
 `src/api/publicCatalogApi.ts`; admin product management uses
 `src/api/adminCatalogApi.ts` and protected API routes.
 
-Product changes are persisted through the API in `../server`. For a real
-production shop, use strong admin credentials, durable database storage,
+Local product changes are persisted in `.data/product-overrides.json`. For a
+real production shop, use strong admin credentials, durable database storage,
 external image storage, and a real checkout provider.

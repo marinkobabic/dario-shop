@@ -1,3 +1,5 @@
+import "server-only";
+
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -6,10 +8,10 @@ import { PRODUCTS } from "./data/products.generated";
 import type { ApiProduct, CatalogResponse, ProductInput } from "./types";
 
 function imageKeys(): string[] {
-  if (!existsSync(serverConfig.imageDir)) return [];
+  if (!existsSync(/*turbopackIgnore: true*/ serverConfig.imageDir)) return [];
   return Array.from(
     new Set(
-      readdirSync(serverConfig.imageDir)
+      readdirSync(/*turbopackIgnore: true*/ serverConfig.imageDir)
         .filter((file) => /\.(jpe?g|png|webp|svg)$/i.test(file))
         .map((file) => path.basename(file, path.extname(file))),
     ),
@@ -83,10 +85,17 @@ export function catalog(): CatalogResponse {
 }
 
 export function imagePath(key: string): string | null {
-  const safeKey = path.basename(decodeURIComponent(key), path.extname(key));
+  let decodedKey: string;
+  try {
+    decodedKey = decodeURIComponent(key);
+  } catch {
+    return null;
+  }
+
+  const safeKey = path.basename(decodedKey, path.extname(decodedKey));
   for (const ext of [".jpg", ".jpeg", ".png", ".webp", ".svg"]) {
-    const candidate = path.join(serverConfig.imageDir, `${safeKey}${ext}`);
-    if (existsSync(candidate)) return candidate;
+    const candidate = path.join(/*turbopackIgnore: true*/ serverConfig.imageDir, `${safeKey}${ext}`);
+    if (existsSync(/*turbopackIgnore: true*/ candidate)) return candidate;
   }
   return null;
 }
