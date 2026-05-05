@@ -14,10 +14,9 @@ frontend/.data
 frontend/dist
 frontend/src/generated/prisma
 
-.env
-.env.*
-!.env.example
-!frontend/.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
 *.tsbuildinfo
 .DS_Store

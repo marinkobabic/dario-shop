@@ -24,12 +24,16 @@ RUN npm run build
 
 FROM base AS runner
 ENV NODE_ENV=production \
+  NPM_CONFIG_UPDATE_NOTIFIER=false \
   HOSTNAME=0.0.0.0 \
   PORT=3000 \
   DATABASE_URL=file:/app/.data/bbags.db \
   PRODUCT_IMAGE_DIR=public/images/products
 
-RUN groupadd --system --gid 1001 appuser \
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates openssl \
+  && rm -rf /var/lib/apt/lists/* \
+  && groupadd --system --gid 1001 appuser \
   && useradd --system --uid 1001 --gid appuser --home-dir /app appuser
 
 COPY --from=prod-deps --chown=appuser:appuser /app/node_modules ./node_modules

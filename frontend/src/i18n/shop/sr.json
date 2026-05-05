@@ -1,0 +1,295 @@
+{
+  "nav": [
+    "Prodavnica",
+    "Atelje",
+    "Kontakt"
+  ],
+  "tick": "Rucna izrada Biljane Andjelkovic  *  Dostava sirom sveta  *  14-22 sata po komadu  *  Unikatni komadi  *  Hrvatska  *  Un filo alla volta  *  ",
+  "heroSub": "Svaka B.bags torba rucno je heklana od strane Biljane Andjelkovic u Hrvatskoj. Cetrnaest do dvadeset dva sata. Bod po bod.",
+  "cta": [
+    "Udji u prodavnicu ->",
+    "Nasa prica"
+  ],
+  "introQ": "Male serije, unikatni komadi - i drugi zivot za vintage kopce pronadjene na antikvitetnim pijacama duz hrvatske obale.",
+  "meta": [
+    [
+      "Izrada po porudzbini",
+      "5-14 dana"
+    ],
+    [
+      "Materijali",
+      "Pamucni kanap, svila, mesing"
+    ],
+    [
+      "Salje se iz",
+      "Hrvatske, sirom sveta"
+    ]
+  ],
+  "featH": "Komadi koje najvise volimo.",
+  "atelierH": "Atelje je mala soba sa visokim prozorima.",
+  "atelierB": "Unutra - Singer masina iz 1923, kalemovi kanapa u desetinama boja, tegla sa vintage kopcama i prozor ka zaraslom dvoristu.",
+  "readStory": "Procitaj pricu ->",
+  "swirlH": "Svaki komad pocinje od sredine.",
+  "swirlB": "Preklop se hekla u koncentricnim krugovima iz jednog boda. Tri sata. Ostaje blago izdignuta spirala koju cete pozeleti da pratite prstima.",
+  "newH": "Najnoviji komadi",
+  "vals": [
+    [
+      "Jedan par ruku",
+      "Bez radionica. Svaka torba nosi potpis Biljane Andjelkovic."
+    ],
+    [
+      "Sporo s razlogom",
+      "Pozureni bod je bod koji se rasplete za sest meseci."
+    ],
+    [
+      "Unique Bag - zaista jedinstvena",
+      "Svaki komad je unikatan. Kada se proda, vise ga nema. Istu torbu ne pravimo dva puta."
+    ],
+    [
+      "Mislimo na nasledje",
+      "Dizajniramo za fotografiju za deset godina, ne za jednu dnevnu objavu."
+    ]
+  ],
+  "shopH": "Kolekcija.",
+  "shopDesc": "Svaki komad po porudzbini izradjuje Biljana Andjelkovic. Uz svaki stize rukom pisana poruka.",
+  "colLbl": "Boja",
+  "cf": {
+    "all": "Sve",
+    "neutral": "Neutralne",
+    "brown": "Braon",
+    "black": "Crna",
+    "blue": "Plave",
+    "green": "Zelena",
+    "burgundy": "Bordo",
+    "gold": "Zlatna"
+  },
+  "cof": {
+    "all": "Sve",
+    "Everyday": "Svakodnevna",
+    "Occasion": "Prigodna",
+    "Evening": "Vecernja",
+    "Signature": "Signature"
+  },
+  "newTag": "Novo",
+  "noMatch": "Nema komada koji odgovaraju izboru.",
+  "craft": "sati rucnog rada",
+  "addBasket": "Dodaj u korpu ->",
+  "shipNote": "Izrada po porudzbini  *  Slanje za 5-14 dana  *  Besplatna dostava iznad EUR 250",
+  "alsoIn": "Takodje u",
+  "tapView": "Dodirni za prikaz",
+  "acc": [
+    [
+      "Materijali i detalji",
+      null
+    ],
+    [
+      "Odrzavanje",
+      "Cistiti vlaznom krpom i neutralnim sapunom. Cuvati popunjeno papirom."
+    ],
+    [
+      "Dostava i povrat",
+      "DHL ili UPS iz Hrvatske. Besplatna dostava iznad EUR 250. Porudzbine po meri su konacna prodaja."
+    ],
+    [
+      "Nasledje",
+      "Biljana Andjelkovic rucno potpisuje, datira i numerise svaki komad na mesinganoj plocici unutra. Stize sa licnom rukom pisanom porukom."
+    ]
+  ],
+  "relH": "Mozda ce vam se dopasti i",
+  "aRoomH": "Soba, Singer masina, jedan par ruku.",
+  "story": [
+    "B.bags je poceo kao hobi u Hrvatskoj - jedna torba, zatim dve, pa porudzbina prijateljice prijatelja koja ju je videla na veceri u Zagrebu.",
+    "Singer masina iz 1923. je nasledjena. I dalje radi. Svaka postava se zavrsava na njoj.",
+    "Biljana radi u malim serijama i odbija da raste brzo. Torba koja traje dvadeset sati ne moze se napraviti za dva.",
+    "Svaka unique bag izlazi iz ateljea potpisana, datirana, numerisana, sa rukom pisanom porukom. Znamo gde svaka od njih zivi."
+  ],
+  "procH": "Cetiri dana, ponekad pet.",
+  "proc": [
+    [
+      "Dan 01",
+      "Materijali",
+      "Kanap se bira rucno. Boja se uskladjuje prema uzorcima na zidu."
+    ],
+    [
+      "Dan 02",
+      "Spirala",
+      "Preklop pocinje od sredine i siri se ka spolja. Tri sata heklanja."
+    ],
+    [
+      "Dan 03",
+      "Telo",
+      "Torba se hekla u jednom neprekidnom komadu. Okovi se ugradjuju."
+    ],
+    [
+      "Dan 04",
+      "Zavrsna obrada",
+      "Postava se sije na Singer masini. Potpisna plocica. Licna poruka. Kutija."
+    ]
+  ],
+  "matH": "Nista nije napravljeno na brzinu.",
+  "mat": [
+    [
+      "Pamucni kanap",
+      "Iz specijalizovanih predionica. Bojen u malim serijama - nijedne dve nisu potpuno iste."
+    ],
+    [
+      "Svila i postave",
+      "Saten iz ostataka tkanja - materijal koji bi inace bio odbacen."
+    ],
+    [
+      "Okovi",
+      "Masivne mesingane kopce. Vecernji okviri su vintage, pronadjeni jedan po jedan na antikvitetnim pijacama."
+    ]
+  ],
+  "commH": "Narucite svoju jedinstvenu torbu.",
+  "commB": "Biljana svake godine izradi mali broj komada po meri. Izaberite kanap, postavu ili donesite sopstveni nasledjeni okov.",
+  "commCta": "Pokreni porudzbinu ->",
+  "corrH": "Pisite ateljeu.",
+  "corrB": "Za porudzbine po meri, upite za medije ili samo pozdrav - Biljana licno odgovara na svako pismo u roku od 48 sati.",
+  "flds": [
+    "Ime",
+    "E-mail",
+    "Tema",
+    "Poruka"
+  ],
+  "subjs": [
+    "Unique Bag po meri",
+    "Opsti upit",
+    "Mediji / editorial",
+    "Prodaja / wholesale",
+    "Popravka ili odrzavanje"
+  ],
+  "selPh": "Izaberi...",
+  "msgPh": "Recite nam sta imate na umu...",
+  "sendBtn": "Posalji pismo ->",
+  "cInfo": [
+    [
+      "Atelje",
+      "Samo po dogovoru",
+      "Posete cetvrtkom uz prethodni dogovor."
+    ],
+    [
+      "Pisite",
+      "hello@bbags.atelier",
+      "Biljana odgovara na svako pismo."
+    ],
+    [
+      "Instagram",
+      "@b_bags_atelje",
+      "Novi unikati prvo na feedu."
+    ],
+    [
+      "Po meri",
+      "Od EUR 395",
+      "4-8 nedelja. Posaljite inspiraciju i nasledjene detalje."
+    ]
+  ],
+  "sent": "Hvala.",
+  "sentB": "Vase pismo je stiglo u atelje. Biljana licno odgovara u roku od 48 sati.",
+  "basket": "Vasa korpa",
+  "selections": "Izbor",
+  "emptyB": "Tiha korpa.",
+  "nothingYet": "Ovde jos nema nicega.",
+  "sub": "Medjuzbir",
+  "ship": "Dostava",
+  "compl": "Besplatno",
+  "freeNote": "Besplatna dostava iznad EUR 250. Salje se za 5-14 dana.",
+  "coBtn": "Placanje ->",
+  "coS": [
+    "Kontakt",
+    "Dostava",
+    "Placanje"
+  ],
+  "coH": [
+    "Nekoliko detalja",
+    "Kuda putuje?",
+    "Skoro je vase"
+  ],
+  "co1": [
+    [
+      "E-mail",
+      "email",
+      "vi@primer.rs"
+    ],
+    [
+      "Puno ime",
+      "text",
+      ""
+    ],
+    [
+      "Telefon (opciono)",
+      "tel",
+      ""
+    ]
+  ],
+  "co2": [
+    [
+      "Adresa",
+      "text",
+      ""
+    ],
+    [
+      "Grad",
+      "text",
+      ""
+    ],
+    [
+      "Postanski broj",
+      "text",
+      ""
+    ],
+    [
+      "Drzava",
+      "text",
+      "Srbija"
+    ]
+  ],
+  "co3": [
+    [
+      "Broj kartice",
+      "text",
+      ""
+    ],
+    [
+      "Vazi do",
+      "text",
+      "MM/GG"
+    ],
+    [
+      "CVC",
+      "text",
+      ""
+    ]
+  ],
+  "contShip": "Nastavi na dostavu ->",
+  "cont": "Nastavi ->",
+  "back": "<- Nazad",
+  "place": "Poruci",
+  "stripe": "Demo placanje - kliknite za simulaciju zavrsene porudzbine.",
+  "received": "Porudzbina primljena",
+  "grazie": "Hvala lepo.",
+  "orderB": "Vasa unique bag ulazi u raspored ateljea. Rukom pisana poruka od Biljane je na putu.",
+  "contBrowse": "Nastavi pregled",
+  "oLbl": "Vasa porudzbina",
+  "total": "Ukupno",
+  "ftLinks": [
+    [
+      "Svi komadi",
+      "shop"
+    ],
+    [
+      "Nasa prica",
+      "about"
+    ],
+    [
+      "Po meri",
+      "contact"
+    ]
+  ],
+  "ftCare": [
+    "Dostava",
+    "Povrat",
+    "Vodic za odrzavanje"
+  ],
+  "ftCopy": "2025 B.bags  *  Biljana Andjelkovic  *  Svi komadi su rucno izradjeni u Hrvatskoj."
+}
