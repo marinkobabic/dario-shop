@@ -7,6 +7,9 @@ PORT="${PORT:-5173}"
 API_PORT="${API_PORT:-3001}"
 APP_PORT="${APP_PORT:-3000}"
 TSX_BIN="$FRONTEND_DIR/node_modules/.bin/tsx"
+API_PID=""
+FRONTEND_PID=""
+APP_PID=""
 
 kill_port() {
   local port="$1"
@@ -35,6 +38,32 @@ kill_port() {
   fi
 }
 
+cleanup_dev() {
+  trap - EXIT INT TERM
+
+  if [ -n "$FRONTEND_PID" ]; then
+    kill "$FRONTEND_PID" 2>/dev/null || true
+  fi
+  if [ -n "$API_PID" ]; then
+    kill "$API_PID" 2>/dev/null || true
+  fi
+
+  wait "$FRONTEND_PID" "$API_PID" 2>/dev/null || true
+  kill_port "$PORT" "Frontend"
+  kill_port "$API_PORT" "API"
+}
+
+cleanup_prod() {
+  trap - EXIT INT TERM
+
+  if [ -n "$APP_PID" ]; then
+    kill "$APP_PID" 2>/dev/null || true
+  fi
+
+  wait "$APP_PID" 2>/dev/null || true
+  kill_port "$APP_PORT" "App"
+}
+
 cd "$FRONTEND_DIR"
 
 if [ ! -d node_modules ]; then
@@ -45,14 +74,19 @@ if [ "${1:-}" = "--prod" ]; then
   npm run build
   cd "$ROOT_DIR"
   kill_port "$APP_PORT" "App"
-  PORT="$APP_PORT" "$TSX_BIN" server/index.ts
+  trap cleanup_prod EXIT INT TERM
+  PORT="$APP_PORT" "$TSX_BIN" server/index.ts &
+  APP_PID=$!
+  wait "$APP_PID"
 else
   cd "$ROOT_DIR"
   kill_port "$API_PORT" "API"
   kill_port "$PORT" "Frontend"
   API_PORT="$API_PORT" "$TSX_BIN" server/index.ts --api-only &
   API_PID=$!
-  trap 'kill "$API_PID" 2>/dev/null || true' EXIT INT TERM
+  trap cleanup_dev EXIT INT TERM
   cd "$FRONTEND_DIR"
-  npm run dev -- --host 0.0.0.0 --port "$PORT" --strictPort
+  npm run dev -- --host 0.0.0.0 --port "$PORT" --strictPort &
+  FRONTEND_PID=$!
+  wait "$FRONTEND_PID"
 fi

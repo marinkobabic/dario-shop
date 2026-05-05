@@ -1,0 +1,295 @@
+{
+  "nav": [
+    "Shop",
+    "Atelier",
+    "Kontakt"
+  ],
+  "tick": "Handgefertigt von Biljana Andjelkovic  *  Weltweiter Versand  *  14-22 Stunden pro Stuck  *  Unique Pieces  *  Kroatien  *  Un filo alla volta  *  ",
+  "heroSub": "Jede B.bags-Tasche wird von Biljana Andjelkovic in Kroatien gehakelt. Vierzehn bis zweiundzwanzig Stunden. Ein Stich nach dem anderen.",
+  "cta": [
+    "In den Shop ->",
+    "Unsere Geschichte"
+  ],
+  "introQ": "Kleine Auflagen, Unique Pieces - und ein zweites Leben fur Vintage-Verschlusse von kroatischen Antikmarkten.",
+  "meta": [
+    [
+      "Auf Bestellung",
+      "5-14 Tage"
+    ],
+    [
+      "Materialien",
+      "Kordel, Seide, Messing"
+    ],
+    [
+      "Versand aus",
+      "Kroatien, weltweit"
+    ]
+  ],
+  "featH": "Die Stucke, die wir am meisten lieben.",
+  "atelierH": "Das Atelier ist ein kleines Zimmer mit hohen Fenstern.",
+  "atelierB": "Darin - eine Singer von 1923, Garnspulen in Dutzenden Farben, Vintage-Verschlusse und ein Fenster zu einem verwilderten Hof.",
+  "readStory": "Geschichte lesen ->",
+  "swirlH": "Jedes Stuck beginnt in der Mitte.",
+  "swirlB": "Die Klappe wird in konzentrischen Kreisen gehakelt. Drei Stunden Handarbeit.",
+  "newH": "Neueste Stucke",
+  "vals": [
+    [
+      "Von einem einzigen Paar Handen",
+      "Kein Outsourcing. Jede Tasche tragt die Unterschrift von Biljana Andjelkovic."
+    ],
+    [
+      "Bewusst langsam",
+      "Ein gehetzter Stich ist in sechs Monaten wieder aufgetrennt."
+    ],
+    [
+      "Unique Bag - wirklich einzigartig",
+      "Einmal verkauft, ist es weg. Dieselbe Tasche fertigen wir nie zweimal."
+    ],
+    [
+      "Erbstuck im Sinn",
+      "Wir gestalten fur das Zehnjahresfoto."
+    ]
+  ],
+  "shopH": "Die Kollektion.",
+  "shopDesc": "Jedes Stuck auf Bestellung von Biljana Andjelkovic. Mit handgeschriebener Notiz.",
+  "colLbl": "Farbe",
+  "cf": {
+    "all": "Alle",
+    "neutral": "Neutrale",
+    "brown": "Braun",
+    "black": "Schwarz",
+    "blue": "Blau",
+    "green": "Grun",
+    "burgundy": "Burgund",
+    "gold": "Gold"
+  },
+  "cof": {
+    "all": "Alle",
+    "Everyday": "Alltag",
+    "Occasion": "Anlass",
+    "Evening": "Abend",
+    "Signature": "Signature"
+  },
+  "newTag": "Neu",
+  "noMatch": "Keine passenden Stucke.",
+  "craft": "Stunden Handarbeit",
+  "addBasket": "In den Warenkorb ->",
+  "shipNote": "Auf Bestellung  *  5-14 Tage  *  Kostenlos ab EUR 250",
+  "alsoIn": "Auch in",
+  "tapView": "Tippen zum Vergrossern",
+  "acc": [
+    [
+      "Materialien & Details",
+      null
+    ],
+    [
+      "Pflege",
+      "Mit feuchtem Tuch und mildem Seifenwasser reinigen."
+    ],
+    [
+      "Versand & Ruckgabe",
+      "DHL oder UPS aus Kroatien. Kostenloser Versand ab EUR 250."
+    ],
+    [
+      "Herkunft",
+      "Von Biljana Andjelkovic handgesigniert, datiert und nummeriert. Mit personlicher Notiz."
+    ]
+  ],
+  "relH": "Das konnte Ihnen gefallen",
+  "aRoomH": "Ein Zimmer, eine Singer, ein Paar Hande.",
+  "story": [
+    "B.bags begann als Hobby in Kroatien - eine Tasche, dann zwei, dann ein Auftrag von einer Bekannten.",
+    "Die Singer von 1923 ist ein Erbstuck. Sie lauft noch. Jedes Innenfutter wird darauf vernaht.",
+    "Biljana arbeitet in kleinen Auflagen und wachst bewusst langsam.",
+    "Jedes Unique Bag verlasst das Atelier signiert, datiert, nummeriert, mit einer personlichen Notiz."
+  ],
+  "procH": "Vier Tage, manchmal funf.",
+  "proc": [
+    [
+      "Tag 01",
+      "Materialien",
+      "Kordel wird von Hand ausgewahlt."
+    ],
+    [
+      "Tag 02",
+      "Die Spirale",
+      "Von der Mitte nach aussen hakeln. Drei Stunden."
+    ],
+    [
+      "Tag 03",
+      "Korper",
+      "In einem Stuck gehakelt. Beschlage montiert."
+    ],
+    [
+      "Tag 04",
+      "Fertigstellung",
+      "Futter auf der Singer. Signaturplatte. Personliche Notiz. Schachtel."
+    ]
+  ],
+  "matH": "Nichts in Eile gemacht.",
+  "mat": [
+    [
+      "Baumwollkordel",
+      "In kleinen Chargen gefarbt - keine zwei sind exakt gleich."
+    ],
+    [
+      "Seide & Futter",
+      "Seidensatin aus Restbestanden von Webereien."
+    ],
+    [
+      "Beschlage",
+      "Messing-Verschlusse. Abendtaschen-Rahmen vintage, ein Stuck nach dem anderen."
+    ]
+  ],
+  "commH": "Bestellen Sie Ihr eigenes Unique Bag.",
+  "commB": "Biljana fertigt jedes Jahr eine kleine Anzahl von Massanfertigungen.",
+  "commCta": "Auftrag starten ->",
+  "corrH": "Schreiben Sie ans Atelier.",
+  "corrB": "Fur Massanfertigungen oder einfach ein Hallo - Biljana antwortet innerhalb von 48 Stunden.",
+  "flds": [
+    "Name",
+    "E-Mail",
+    "Betreff",
+    "Nachricht"
+  ],
+  "subjs": [
+    "Massanfertigung",
+    "Allgemeine Anfrage",
+    "Presse",
+    "Handler",
+    "Reparatur"
+  ],
+  "selPh": "Wahlen...",
+  "msgPh": "Was haben Sie im Sinn...",
+  "sendBtn": "Brief senden ->",
+  "cInfo": [
+    [
+      "Atelier",
+      "Nur nach Vereinbarung",
+      "Donnerstags nach Absprache."
+    ],
+    [
+      "Schreiben",
+      "hello@bbags.atelier",
+      "Biljana antwortet auf jeden Brief."
+    ],
+    [
+      "Instagram",
+      "@b_bags_atelje",
+      "Neue Unique Pieces zuerst im Feed."
+    ],
+    [
+      "Massanfertigung",
+      "Ab EUR 395",
+      "4-8 Wochen."
+    ]
+  ],
+  "sent": "Danke.",
+  "sentB": "Ihr Brief hat das Atelier erreicht. Biljana antwortet personlich innerhalb von 48 Stunden.",
+  "basket": "Ihr Warenkorb",
+  "selections": "Auswahl",
+  "emptyB": "Leerer Warenkorb.",
+  "nothingYet": "Noch nichts hier.",
+  "sub": "Zwischensumme",
+  "ship": "Versand",
+  "compl": "Kostenlos",
+  "freeNote": "Kostenloser Versand ab EUR 250. Lieferung 5-14 Tage.",
+  "coBtn": "Zur Kasse ->",
+  "coS": [
+    "Kontakt",
+    "Versand",
+    "Zahlung"
+  ],
+  "coH": [
+    "Ihre Daten",
+    "Wohin?",
+    "Fast Ihres"
+  ],
+  "co1": [
+    [
+      "E-Mail",
+      "email",
+      "sie@beispiel.de"
+    ],
+    [
+      "Name",
+      "text",
+      ""
+    ],
+    [
+      "Telefon",
+      "tel",
+      ""
+    ]
+  ],
+  "co2": [
+    [
+      "Adresse",
+      "text",
+      ""
+    ],
+    [
+      "Stadt",
+      "text",
+      ""
+    ],
+    [
+      "PLZ",
+      "text",
+      ""
+    ],
+    [
+      "Land",
+      "text",
+      "Kroatien"
+    ]
+  ],
+  "co3": [
+    [
+      "Kartennummer",
+      "text",
+      ""
+    ],
+    [
+      "Lauft ab",
+      "text",
+      "MM/JJ"
+    ],
+    [
+      "CVC",
+      "text",
+      ""
+    ]
+  ],
+  "contShip": "Weiter zum Versand ->",
+  "cont": "Weiter ->",
+  "back": "<- Zuruck",
+  "place": "Bestellung aufgeben",
+  "stripe": "Demo-Kasse - klicken zum Simulieren.",
+  "received": "Bestellung eingegangen",
+  "grazie": "Vielen Dank.",
+  "orderB": "Ihr Unique Bag tritt in den Atelierplan ein. Eine personliche Notiz von Biljana ist unterwegs.",
+  "contBrowse": "Weiter stobern",
+  "oLbl": "Ihre Bestellung",
+  "total": "Gesamt",
+  "ftLinks": [
+    [
+      "Alle Stucke",
+      "shop"
+    ],
+    [
+      "Unsere Geschichte",
+      "about"
+    ],
+    [
+      "Massanfertigung",
+      "contact"
+    ]
+  ],
+  "ftCare": [
+    "Versand",
+    "Ruckgabe",
+    "Pflegeguide"
+  ],
+  "ftCopy": "2025 B.bags  *  Biljana Andjelkovic  *  Handgefertigt in Kroatien."
+}

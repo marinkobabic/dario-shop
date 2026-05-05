@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { LoadingState } from "./components/common/LoadingState";
 
 const AdminApp = lazy(() => import("./apps/AdminApp"));
 const ShopApp = lazy(() => import("./apps/ShopApp"));
@@ -25,7 +26,7 @@ export default function App() {
   }, []);
 
   return (
-    <Suspense fallback={<div className="app-loading">Loading...</div>}>
+    <Suspense fallback={<LoadingState minHeight="100vh" />}>
       {mode === "admin" ? <AdminApp /> : <ShopApp />}
     </Suspense>
   );

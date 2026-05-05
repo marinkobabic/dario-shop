@@ -1,28 +1,51 @@
 import { useState, useRef } from "react";
 import { C, COLLECTIONS, inp } from "./adminConfig";
+import type { AdminCredentials } from "../../api/adminCatalogApi";
+import { Button, TextField } from "../../design-system";
 import type { Product } from "../../types/product";
 
 const Btn = ({ children, onClick, bg, col="#fff", style={} }) => (
-  <button onClick={onClick} style={{ background:bg, color:col, border:"none", borderRadius:6, padding:"9px 18px", cursor:"pointer", fontFamily:"inherit", fontSize:13, fontWeight:600, ...style }}>{children}</button>
+  <Button onClick={onClick} style={{ background:bg, color:col, ...style }} variant="custom">
+    {children}
+  </Button>
 );
 
+type LoginProps = {
+  onLogin: (credentials: AdminCredentials) => Promise<void>;
+};
+
 // ── LOGIN ─────────────────────────────────────
-function Login({ onLogin }) {
-  const [u, setU] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(false); const [shake, setShake] = useState(false);
-  function go() { if(u==="Admin"&&pw==="Admin123"){onLogin();}else{setErr(true);setShake(true);setTimeout(()=>setShake(false),500);} }
+function Login({ onLogin }: LoginProps) {
+  const [u, setU] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [shake, setShake] = useState(false); const [loading, setLoading] = useState(false);
+  async function go() {
+    if (!u.trim() || !pw) {
+      setErr("Enter username and password");
+      setShake(true);
+      setTimeout(()=>setShake(false),500);
+      return;
+    }
+    setLoading(true);
+    try {
+      await onLogin({ username: u.trim(), password: pw });
+    } catch {
+      setErr("Invalid credentials");
+      setShake(true);
+      setTimeout(()=>setShake(false),500);
+    } finally {
+      setLoading(false);
+    }
+  }
   return (
-    <div style={{ minHeight:"100vh", background:C.bg, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"Georgia,serif" }}>
+    <div style={{ minHeight:"100vh", background:C.bg, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--ds-font-body)" }}>
       <style>{`@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.shake{animation:shake .4s ease}input:focus{border-color:${C.terra}!important;box-shadow:0 0 0 2px ${C.terra}22}`}</style>
       <div className={shake?"shake":""} style={{ width:360, background:C.sur, border:`1px solid ${C.brd}`, borderRadius:12, padding:"44px 36px", textAlign:"center" }}>
-        <div style={{ fontFamily:"Georgia,serif", fontStyle:"italic", fontSize:28, color:C.txt, marginBottom:4 }}>B_bags</div>
+        <div style={{ fontFamily:"var(--ds-font-heading)", fontStyle:"italic", fontSize:30, color:C.txt, marginBottom:4 }}>B_bags</div>
         <div style={{ fontSize:11, letterSpacing:"0.2em", textTransform:"uppercase", color:C.mid, marginBottom:32 }}>Admin Panel</div>
         <div style={{ display:"flex", flexDirection:"column", gap:12, textAlign:"left" }}>
-          <div><label style={{ fontSize:11, color:C.mid, display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.12em" }}>Username</label>
-            <input style={inp} value={u} onChange={e=>{setU(e.target.value);setErr(false);}} onKeyDown={e=>e.key==="Enter"&&go()} placeholder="Admin" /></div>
-          <div><label style={{ fontSize:11, color:C.mid, display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.12em" }}>Password</label>
-            <input style={inp} type="password" value={pw} onChange={e=>{setPw(e.target.value);setErr(false);}} onKeyDown={e=>e.key==="Enter"&&go()} placeholder="••••••••" /></div>
-          {err && <div style={{ fontSize:12, color:C.red, textAlign:"center" }}>Invalid credentials</div>}
-          <Btn onClick={go} bg={C.terra} style={{ padding:"12px", fontSize:14, marginTop:8 }}>Sign in</Btn>
+          <TextField label="Username" value={u} onChange={e=>{setU(e.target.value);setErr("");}} onKeyDown={e=>e.key==="Enter"&&go()} placeholder="Admin" />
+          <TextField label="Password" type="password" value={pw} onChange={e=>{setPw(e.target.value);setErr("");}} onKeyDown={e=>e.key==="Enter"&&go()} placeholder="••••••••" />
+          {err && <div style={{ fontSize:12, color:C.red, textAlign:"center" }}>{err}</div>}
+          <Btn onClick={go} bg={C.terra} style={{ padding:"12px", fontSize:14, marginTop:8, opacity:loading?.7:1 }}>{loading ? "Signing in..." : "Sign in"}</Btn>
         </div>
       </div>
     </div>
@@ -70,10 +93,7 @@ function ImgUpload({ value, onChange, label }) {
 // ── FIELD ─────────────────────────────────────
 function Field({ label, value, onChange, type="text", placeholder="" }) {
   return (
-    <div>
-      <label style={{ fontSize:11, color:C.mid, display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.1em" }}>{label}</label>
-      <input style={inp} type={type} value={value} onChange={e=>onChange(type==="number"?Number(e.target.value):e.target.value)} placeholder={placeholder} />
-    </div>
+    <TextField label={label} type={type} value={value} onChange={e=>onChange(type==="number"?Number(e.target.value):e.target.value)} placeholder={placeholder} />
   );
 }
 

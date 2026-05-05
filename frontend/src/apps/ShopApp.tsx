@@ -1,299 +1,11 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { fetchCatalog } from "../lib/catalogApi";
+import { fetchCatalog } from "../api/publicCatalogApi";
 import { imageSrc } from "../lib/imageSrc";
 import { Btn, FImg, Kick, Lightbox as LB, Logo, ProductCard as PC, Swirl } from "../components/shop/ShopUi";
+import { SHOP_LOCALES, type ShopLocaleCode } from "../i18n/shopLocales";
 
 var DARK={bg:"#0F0F0D",sur:"#181714",sur2:"#1E1C18",txt:"#EDE8DC",txt2:"#BFB9AD",mid:"#8A8478",muted:"#5C564E",brd:"#272420",terra:"#C0501F",nav:"rgba(15,15,13,.94)"};
 var LIGHT={bg:"#FFFFFF",sur:"#F8F6F1",sur2:"#F2EFE9",txt:"#0E0E0C",txt2:"#2C2B27",mid:"#706E67",muted:"#9C9A93",brd:"#DDD9CE",terra:"#B5451A",nav:"rgba(255,255,255,.95)"};
-
-var LANGS={
-EN:{
-  nav:["Shop","Atelier","Contact"],
-  tick:"Handcrafted by Biljana Andjelkovic  *  Worldwide shipping  *  14-22 hours per piece  *  Unique Pieces  *  Croatia  *  Un filo alla volta  *  ",
-  heroSub:"Each B.bags piece is crocheted by Biljana Andjelkovic in Croatia. Fourteen to twenty-two hours. One stitch after another.",
-  cta:["Enter the shop ->","Our story"],
-  introQ:"Small batches, unique pieces pieces - and a second life for vintage clasps found at antique markets along the Croatian coast.",
-  meta:[["Made to order","5-14 day lead time"],["Materials","Cotton cord, silk, brass"],["Ships from","Croatia, worldwide"]],
-  featH:"The things we love most.",
-  atelierH:"The atelier is a small room with tall windows.",
-  atelierB:"Inside - a 1923 Singer, spools of cord in three dozen colours, vintage clasps, and a window onto an overgrown courtyard in Croatia.",
-  readStory:"Read the story ->",
-  swirlH:"We begin every piece at the centre.",
-  swirlB:"The flap is crocheted in concentric circles from a single stitch. Three hours. Leaves a subtle raised swirl you will find yourself tracing.",
-  newH:"Latest drops",
-  vals:[
-    ["By a single pair of hands","No workshops. Each bag carries the signature of Biljana Andjelkovic."],
-    ["Slow on purpose","A rushed stitch is a stitch undone six months from now."],
-    ["Unique Bag - truly unique","Each piece is one of a kind. Once sold, it is gone. We never make the same bag twice."],
-    ["Heirloom in mind","We design for the ten-year photograph, not the one-day story."]
-  ],
-  shopH:"The collection.",
-  shopDesc:"Every piece made to order by Biljana Andjelkovic. Each ships with a handwritten note.",
-  colLbl:"Colour",
-  cf:{all:"All",neutral:"Neutrals",brown:"Browns",black:"Black",blue:"Blues",green:"Green",burgundy:"Burgundy",gold:"Gold"},
-  cof:{all:"All",Everyday:"Everyday",Occasion:"Occasion",Evening:"Evening",Signature:"Signature"},
-  newTag:"New",
-  noMatch:"No pieces match.",
-  craft:"hours of craft",
-  addBasket:"Add to basket ->",
-  shipNote:"Made to order  *  Ships 5-14 days  *  Free shipping over EUR 250",
-  alsoIn:"Also in",
-  tapView:"Tap to view",
-  acc:[
-    ["Materials & details",null],
-    ["Care","Spot-clean with damp cloth and neutral soap. Store filled with tissue paper."],
-    ["Shipping & returns","DHL or UPS from Croatia. Free shipping over EUR 250. Custom orders are final sale."],
-    ["Heritage","Hand-signed, dated and numbered by Biljana Andjelkovic on a brass plate inside. Comes with a personal handwritten note."]
-  ],
-  relH:"You may also love",
-  aRoomH:"A room, a Singer, a pair of hands.",
-  story:[
-    "B.bags began as a hobby in Croatia - one bag, then two, then a commission from a friend-of-a-friend who saw it at a dinner in Zagreb.",
-    "The 1923 Singer was inherited. It still runs. Every lining is finished on it.",
-    "Biljana works in small batches and refuses to grow quickly. A bag that takes twenty hours cannot be made in two.",
-    "Each unique bag leaves the atelier signed, dated, numbered, with a handwritten note. We know where every one of them lives."
-  ],
-  procH:"Four days, sometimes five.",
-  proc:[
-    ["Day 01","Materials","Cord chosen by hand. Colour matched against samples on the wall."],
-    ["Day 02","The swirl","Signature flap begun from the centre, spiralling outward. Three hours."],
-    ["Day 03","The body","Bag crocheted in one continuous piece. Hardware installed."],
-    ["Day 04","Finishing","Lining sewn on the Singer. Signature plate. A personal note. A box."]
-  ],
-  matH:"Nothing made in a hurry.",
-  mat:[
-    ["Cotton cord","From specialist mills. Dyed in small lots - no two are exactly alike."],
-    ["Silks & linings","Satin from leftover stock at weaving houses - fabric that would otherwise be discarded."],
-    ["Hardware","Solid brass push-locks. Evening frames are vintage, sourced one-of-one at antique markets."]
-  ],
-  commH:"Commission a unique bag of your own.",
-  commB:"Biljana makes a small number of bespoke pieces each year. Choose your cord, lining, or bring your own heirloom hardware.",
-  commCta:"Begin a commission ->",
-  corrH:"Write to the atelier.",
-  corrB:"For bespoke orders, press enquiries, or simply to say hello - Biljana answers every letter personally within 48 hours.",
-  flds:["Name","Email","Subject","Message"],
-  subjs:["Bespoke commission","General enquiry","Press / editorial","Stockist / wholesale","Repair or care"],
-  selPh:"Select...",
-  msgPh:"Tell us what you have in mind...",
-  sendBtn:"Send letter ->",
-  cInfo:[
-    ["The atelier","By appointment only","Visitors on Thursdays by arrangement."],
-    ["Write","hello@bbags.atelier","Biljana replies to every letter."],
-    ["Instagram","@b_bags_atelje","New unikats posted first to the feed."],
-    ["Bespoke","From EUR 395","4-8 weeks. Include inspiration and heirloom details."]
-  ],
-  sent:"Thank you.",
-  sentB:"Your letter has reached the atelier. Biljana replies personally within 48 hours.",
-  basket:"Your basket",selections:"Selections",
-  emptyB:"A quiet basket.",nothingYet:"Nothing here yet.",
-  sub:"Subtotal",ship:"Shipping",compl:"Complimentary",
-  freeNote:"Free shipping over EUR 250. Ships in 5-14 days.",
-  coBtn:"Checkout ->",
-  coS:["Contact","Shipping","Payment"],
-  coH:["A few details","Where shall it travel?","Almost yours"],
-  co1:[["Email","email","you@example.com"],["Full name","text",""],["Phone (optional)","tel",""]],
-  co2:[["Address","text",""],["City","text",""],["Postcode","text",""],["Country","text","Croatia"]],
-  co3:[["Card number","text",""],["Expires","text","MM/YY"],["CVC","text",""]],
-  contShip:"Continue to shipping ->",cont:"Continue ->",back:"<- Back",place:"Place order",
-  stripe:"Demo checkout - click to simulate a completed order.",
-  received:"Order received",grazie:"Thank you very much.",
-  orderB:"Your unique bag enters the atelier schedule. A handwritten note from Biljana is on its way.",
-  contBrowse:"Continue browsing",
-  oLbl:"Your order",total:"Total",
-  ftLinks:[["All pieces","shop"],["Our story","about"],["Bespoke","contact"]],
-  ftCare:["Shipping","Returns","Care guide"],
-  ftCopy:"2025 B.bags  *  Biljana Andjelkovic  *  All pieces handmade in Croatia."
-},
-DE:{
-  nav:["Shop","Atelier","Kontakt"],
-  tick:"Handgefertigt von Biljana Andjelkovic  *  Weltweiter Versand  *  14-22 Stunden pro Stuck  *  Unique Pieces  *  Kroatien  *  Un filo alla volta  *  ",
-  heroSub:"Jede B.bags-Tasche wird von Biljana Andjelkovic in Kroatien gehakelt. Vierzehn bis zweiundzwanzig Stunden. Ein Stich nach dem anderen.",
-  cta:["In den Shop ->","Unsere Geschichte"],
-  introQ:"Kleine Auflagen, Unique Pieces - und ein zweites Leben fur Vintage-Verschlusse von kroatischen Antikmarkten.",
-  meta:[["Auf Bestellung","5-14 Tage"],["Materialien","Kordel, Seide, Messing"],["Versand aus","Kroatien, weltweit"]],
-  featH:"Die Stucke, die wir am meisten lieben.",
-  atelierH:"Das Atelier ist ein kleines Zimmer mit hohen Fenstern.",
-  atelierB:"Darin - eine Singer von 1923, Garnspulen in Dutzenden Farben, Vintage-Verschlusse und ein Fenster zu einem verwilderten Hof.",
-  readStory:"Geschichte lesen ->",
-  swirlH:"Jedes Stuck beginnt in der Mitte.",
-  swirlB:"Die Klappe wird in konzentrischen Kreisen gehakelt. Drei Stunden Handarbeit.",
-  newH:"Neueste Stucke",
-  vals:[
-    ["Von einem einzigen Paar Handen","Kein Outsourcing. Jede Tasche tragt die Unterschrift von Biljana Andjelkovic."],
-    ["Bewusst langsam","Ein gehetzter Stich ist in sechs Monaten wieder aufgetrennt."],
-    ["Unique Bag - wirklich einzigartig","Einmal verkauft, ist es weg. Dieselbe Tasche fertigen wir nie zweimal."],
-    ["Erbstuck im Sinn","Wir gestalten fur das Zehnjahresfoto."]
-  ],
-  shopH:"Die Kollektion.",
-  shopDesc:"Jedes Stuck auf Bestellung von Biljana Andjelkovic. Mit handgeschriebener Notiz.",
-  colLbl:"Farbe",
-  cf:{all:"Alle",neutral:"Neutrale",brown:"Braun",black:"Schwarz",blue:"Blau",green:"Grun",burgundy:"Burgund",gold:"Gold"},
-  cof:{all:"Alle",Everyday:"Alltag",Occasion:"Anlass",Evening:"Abend",Signature:"Signature"},
-  newTag:"Neu",
-  noMatch:"Keine passenden Stucke.",
-  craft:"Stunden Handarbeit",
-  addBasket:"In den Warenkorb ->",
-  shipNote:"Auf Bestellung  *  5-14 Tage  *  Kostenlos ab EUR 250",
-  alsoIn:"Auch in",
-  tapView:"Tippen zum Vergrossern",
-  acc:[
-    ["Materialien & Details",null],
-    ["Pflege","Mit feuchtem Tuch und mildem Seifenwasser reinigen."],
-    ["Versand & Ruckgabe","DHL oder UPS aus Kroatien. Kostenloser Versand ab EUR 250."],
-    ["Herkunft","Von Biljana Andjelkovic handgesigniert, datiert und nummeriert. Mit personlicher Notiz."]
-  ],
-  relH:"Das konnte Ihnen gefallen",
-  aRoomH:"Ein Zimmer, eine Singer, ein Paar Hande.",
-  story:[
-    "B.bags begann als Hobby in Kroatien - eine Tasche, dann zwei, dann ein Auftrag von einer Bekannten.",
-    "Die Singer von 1923 ist ein Erbstuck. Sie lauft noch. Jedes Innenfutter wird darauf vernaht.",
-    "Biljana arbeitet in kleinen Auflagen und wachst bewusst langsam.",
-    "Jedes Unique Bag verlasst das Atelier signiert, datiert, nummeriert, mit einer personlichen Notiz."
-  ],
-  procH:"Vier Tage, manchmal funf.",
-  proc:[
-    ["Tag 01","Materialien","Kordel wird von Hand ausgewahlt."],
-    ["Tag 02","Die Spirale","Von der Mitte nach aussen hakeln. Drei Stunden."],
-    ["Tag 03","Korper","In einem Stuck gehakelt. Beschlage montiert."],
-    ["Tag 04","Fertigstellung","Futter auf der Singer. Signaturplatte. Personliche Notiz. Schachtel."]
-  ],
-  matH:"Nichts in Eile gemacht.",
-  mat:[
-    ["Baumwollkordel","In kleinen Chargen gefarbt - keine zwei sind exakt gleich."],
-    ["Seide & Futter","Seidensatin aus Restbestanden von Webereien."],
-    ["Beschlage","Messing-Verschlusse. Abendtaschen-Rahmen vintage, ein Stuck nach dem anderen."]
-  ],
-  commH:"Bestellen Sie Ihr eigenes Unique Bag.",
-  commB:"Biljana fertigt jedes Jahr eine kleine Anzahl von Massanfertigungen.",
-  commCta:"Auftrag starten ->",
-  corrH:"Schreiben Sie ans Atelier.",
-  corrB:"Fur Massanfertigungen oder einfach ein Hallo - Biljana antwortet innerhalb von 48 Stunden.",
-  flds:["Name","E-Mail","Betreff","Nachricht"],
-  subjs:["Massanfertigung","Allgemeine Anfrage","Presse","Handler","Reparatur"],
-  selPh:"Wahlen...",msgPh:"Was haben Sie im Sinn...",sendBtn:"Brief senden ->",
-  cInfo:[
-    ["Atelier","Nur nach Vereinbarung","Donnerstags nach Absprache."],
-    ["Schreiben","hello@bbags.atelier","Biljana antwortet auf jeden Brief."],
-    ["Instagram","@b_bags_atelje","Neue Unique Pieces zuerst im Feed."],
-    ["Massanfertigung","Ab EUR 395","4-8 Wochen."]
-  ],
-  sent:"Danke.",
-  sentB:"Ihr Brief hat das Atelier erreicht. Biljana antwortet personlich innerhalb von 48 Stunden.",
-  basket:"Ihr Warenkorb",selections:"Auswahl",
-  emptyB:"Leerer Warenkorb.",nothingYet:"Noch nichts hier.",
-  sub:"Zwischensumme",ship:"Versand",compl:"Kostenlos",
-  freeNote:"Kostenloser Versand ab EUR 250. Lieferung 5-14 Tage.",
-  coBtn:"Zur Kasse ->",
-  coS:["Kontakt","Versand","Zahlung"],
-  coH:["Ihre Daten","Wohin?","Fast Ihres"],
-  co1:[["E-Mail","email","sie@beispiel.de"],["Name","text",""],["Telefon","tel",""]],
-  co2:[["Adresse","text",""],["Stadt","text",""],["PLZ","text",""],["Land","text","Kroatien"]],
-  co3:[["Kartennummer","text",""],["Lauft ab","text","MM/JJ"],["CVC","text",""]],
-  contShip:"Weiter zum Versand ->",cont:"Weiter ->",back:"<- Zuruck",place:"Bestellung aufgeben",
-  stripe:"Demo-Kasse - klicken zum Simulieren.",
-  received:"Bestellung eingegangen",grazie:"Vielen Dank.",
-  orderB:"Ihr Unique Bag tritt in den Atelierplan ein. Eine personliche Notiz von Biljana ist unterwegs.",
-  contBrowse:"Weiter stobern",
-  oLbl:"Ihre Bestellung",total:"Gesamt",
-  ftLinks:[["Alle Stucke","shop"],["Unsere Geschichte","about"],["Massanfertigung","contact"]],
-  ftCare:["Versand","Ruckgabe","Pflegeguide"],
-  ftCopy:"2025 B.bags  *  Biljana Andjelkovic  *  Handgefertigt in Kroatien."
-},
-HR:{
-  nav:["Trgovina","Atelje","Kontakt"],
-  tick:"Rucna izrada Biljane Andjelkovic  *  Dostava diljem svijeta  *  14-22 sata po komadu  *  Unikati  *  Hrvatska  *  Un filo alla volta  *  ",
-  heroSub:"Svaka B.bags torba rucno je kukicana od Biljane Andjelkovic u Hrvatskoj. Cetrnest do dvadeset i dva sata. Bod po bod.",
-  cta:["Udi u trgovinu ->","Nasa prica"],
-  introQ:"Male serije, unikati - i drugi zivot za vintage kopce s antiknih trznica duz jadranske obale.",
-  meta:[["Izrada po naruddzbi","5-14 dana"],["Materijali","Pamucna uzica, svila, mesing"],["Dostava iz","Hrvatske, diljem svijeta"]],
-  featH:"Stvari koje najvise volimo.",
-  atelierH:"Atelje je mala soba s visokim prozorima.",
-  atelierB:"U njoj - Singerica iz 1923., kalemovi uzice, staklenka s vintage kopcama i prozor prema zaraslom dvorisu.",
-  readStory:"Procitaj pricu ->",
-  swirlH:"Svaki komad pocinjemo od sredine.",
-  swirlB:"Zaklopac se izraduje kukicanjem u koncentricnim krugovima od jednog boda. Tri sata.",
-  newH:"Najnoviji komadi",
-  vals:[
-    ["Jedan par ruku","Bez vanjskih suradnika. Svaka torba nosi potpis Biljane Andjelkovic."],
-    ["Namjerno sporo","Zurni bod se rasplete za sest mjeseci."],
-    ["Unique Bag - zaista jedinstven","Jednom prodan, otisao je zauvijek. Iste torbe ne izradujemo dva puta."],
-    ["Namijenjen nasljedu","Dizajniramo za fotografiju za deset godina."]
-  ],
-  shopH:"Kolekcija.",
-  shopDesc:"Svaki komad izraduje Biljana Andjelkovic po narudzbi. Uz svaki dolazi rukom pisana biljeska.",
-  colLbl:"Boja",
-  cf:{all:"Sve",neutral:"Neutralne",brown:"Smedze",black:"Crna",blue:"Plave",green:"Zelena",burgundy:"Bordo",gold:"Zlatna"},
-  cof:{all:"Sve",Everyday:"Svakodnevna",Occasion:"Prigodna",Evening:"Vecernja",Signature:"Signature"},
-  newTag:"Novo",
-  noMatch:"Nema odgovarajucih komada.",
-  craft:"sati rucnog rada",
-  addBasket:"Dodaj u kosaricu ->",
-  shipNote:"Izrada po narudzbi  *  5-14 dana  *  Besplatno iznad EUR 250",
-  alsoIn:"Dostupno i u",
-  tapView:"Dodirni za prikaz",
-  acc:[
-    ["Materijali i detalji",null],
-    ["Njega","Cisti vlaznom krpom i blagim sapunom."],
-    ["Dostava i povrat","DHL ili UPS iz Hrvatske. Besplatna dostava iznad EUR 250."],
-    ["Nasljedje","Biljana Andjelkovic rucno potpisuje, datira i numerira svaki komad. S osobnom biljeskom."]
-  ],
-  relH:"Mozda ce ti se i ovo svidjeti",
-  aRoomH:"Soba, Singerica, jedan par ruku.",
-  story:[
-    "B.bags je poceo kao hobi u Hrvatskoj - jedna torba, pa dvije, pa narudzba od poznanice koja ju je vidjela na veceri u Zagrebu.",
-    "Singerica iz 1923. naslijedjena je. Jos uvijek radi. Svaka postava siva se na njoj.",
-    "Biljana radi u malim serijama i svjesno odbija brz rast.",
-    "Svaki unique bag odlazi potpisan, datiran, numeriran, s rukom pisanom biljeskom Biljane."
-  ],
-  procH:"Cetiri dana, ponekad pet.",
-  proc:[
-    ["Dan 01","Materijali","Uzica se bira rukom. Boja se uskladjuje prema uzorcima na zidu."],
-    ["Dan 02","Spirala","Zaklopac od sredine prema van. Tri sata kukicanja."],
-    ["Dan 03","Tijelo","Torba u jednom komadu. Okovi montirani."],
-    ["Dan 04","Zavrsna obrada","Postava na Singeru. Potpis ploca. Biljeska od Biljane. Kutija."]
-  ],
-  matH:"Nista napravljeno na brzinu.",
-  mat:[
-    ["Pamucna uzica","Bojena u malim serijama - ni dvije serije nisu iste."],
-    ["Svila i postave","Svileni saten iz ostataka tkaonica."],
-    ["Okovi","Mjedene brave. Okviri za vecernje torbice vintage, jedan po jedan."]
-  ],
-  commH:"Naruci vlastiti unique bag.",
-  commB:"Biljana svake godine izraduje mali broj komada po mjeri.",
-  commCta:"Pokreni narudzbu ->",
-  corrH:"Pisi ateljeu.",
-  corrB:"Za narudzbe po mjeri ili jednostavno pozdrav - Biljana osobno odgovara unutar 48 sati.",
-  flds:["Ime","E-mail","Tema","Poruka"],
-  subjs:["Unique Bag po narudzbi","Opci upit","Tisak","Distributer","Popravak"],
-  selPh:"Odaberi...",msgPh:"Sto imate na umu...",sendBtn:"Posalji pismo ->",
-  cInfo:[
-    ["Atelje","Samo uz dogovor","Cetvrtkom uz najavu."],
-    ["Pisi","hello@bbags.atelier","Biljana odgovara na svako pismo."],
-    ["Instagram","@b_bags_atelje","Novi unikati prvo na feedu."],
-    ["Po narudzbi","Od EUR 395","4-8 tjedana."]
-  ],
-  sent:"Hvala.",
-  sentB:"Tvoje pismo je stiglo u atelje. Biljana odgovara osobno unutar 48 sati.",
-  basket:"Tvoja kosarica",selections:"Odabir",
-  emptyB:"Prazna kosarica.",nothingYet:"Jos nista ovdje.",
-  sub:"Meduzbroj",ship:"Dostava",compl:"Besplatno",
-  freeNote:"Besplatna dostava iznad EUR 250. 5-14 dana.",
-  coBtn:"Na blagajnu ->",
-  coS:["Kontakt","Dostava","Placanje"],
-  coH:["Tvoji podaci","Kamo putuje?","Gotovo tvoje"],
-  co1:[["E-mail","email","vi@primjer.hr"],["Puno ime","text",""],["Telefon","tel",""]],
-  co2:[["Adresa","text",""],["Grad","text",""],["Postanski broj","text",""],["Drzava","text","Hrvatska"]],
-  co3:[["Broj kartice","text",""],["Vrijedi do","text","MM/GG"],["CVC","text",""]],
-  contShip:"Nastavi na dostavu ->",cont:"Nastavi ->",back:"<- Natrag",place:"Naruci",
-  stripe:"Demo-blagajna - klikni za simulaciju.",
-  received:"Narudzba zaprimljena",grazie:"Hvala lijepa.",
-  orderB:"Tvoj unique bag ulazi u raspored ateljea. Rukom pisana biljeska Biljane je na putu.",
-  contBrowse:"Nastavi pregledavati",
-  oLbl:"Tvoja narudzba",total:"Ukupno",
-  ftLinks:[["Svi komadi","shop"],["Nasa prica","about"],["Po narudzbi","contact"]],
-  ftCare:["Dostava","Povrat","Njega"],
-  ftCopy:"2025 B.bags  *  Biljana Andjelkovic  *  Rucna izrada u Hrvatskoj."
-}};
 
 var PRODUCTS=[
   {id:"circolo-sand",  n:"Il Circolo", v:"Sand",          col:"Everyday", price:245,imgs:["circolo-sand","sand2"],   hex:"#C9A882",h:16,tags:["new","crossbody","neutral"],feat:true,
@@ -359,13 +71,13 @@ function setProductOverride(prods){_prodOverride=prods;}
 function getProducts(){return _prodOverride||PRODUCTS;}
 function byId(id){return getProducts().find(function(p){return p.id===id;});}
 
-var GCSS="@import url('https://fonts.googleapis.com/css2?family=Playfair+Display"
-+":ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');"
+var GCSS="@import url('https://fonts.googleapis.com/css2?family=Cormorant"
++":ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');"
 +"*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}"
-+"html,body{overflow-x:hidden;}body{font-family:Outfit,system-ui,sans-serif;"
++"html,body{overflow-x:hidden;}body{font-family:Montserrat,system-ui,sans-serif;"
 +"-webkit-font-smoothing:antialiased;}img{max-width:100%;display:block;}"
-+"button,select,input,textarea{font-family:Outfit,sans-serif;}"
-+".pf{font-family:'Playfair Display',Georgia,serif;}"
++"button,select,input,textarea{font-family:Montserrat,sans-serif;}"
++".pf{font-family:'Cormorant',Georgia,serif;}"
 +"@keyframes spin{to{transform:rotate(360deg);}}"
 +"@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}"
 +"@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}"
@@ -537,11 +249,11 @@ function PhoneInput(p){
   var sv=useState("");var phone=sv[0],setPhone=sv[1];
   var filtered=DIALCODES.filter(function(c){return c.n.toLowerCase().indexOf(query.toLowerCase())>-1;});
   return React.createElement("div",{style:{marginBottom:16}},
-    React.createElement("div",{style:{fontSize:13,color:TXT,fontWeight:500,marginBottom:10,fontFamily:"Outfit,sans-serif"}},"Save my information for a faster checkout"),
+    React.createElement("div",{style:{fontSize:13,color:TXT,fontWeight:500,marginBottom:10,fontFamily:"Montserrat,sans-serif"}},"Save my information for a faster checkout"),
     React.createElement("div",{style:{display:"flex",gap:0,border:"1px solid "+BRDCLR,borderRadius:8,overflow:"hidden",background:W}},
       React.createElement("button",{
         onClick:function(){setOpen(true);setQuery("");},
-        style:{display:"flex",alignItems:"center",gap:8,padding:"12px 14px",background:BG,border:"none",borderRight:"1px solid "+BRDCLR,cursor:"pointer",flexShrink:0,fontFamily:"Outfit,sans-serif",minWidth:96}
+        style:{display:"flex",alignItems:"center",gap:8,padding:"12px 14px",background:BG,border:"none",borderRight:"1px solid "+BRDCLR,cursor:"pointer",flexShrink:0,fontFamily:"Montserrat,sans-serif",minWidth:96}
       },
         React.createElement("span",{style:{fontSize:20,lineHeight:1}},country.f),
         React.createElement("span",{style:{fontSize:14,color:TXT,fontWeight:600,letterSpacing:"-.3px"}},country.d),
@@ -553,19 +265,19 @@ function PhoneInput(p){
         type:"tel",value:phone,
         onChange:function(e){setPhone(e.target.value);},
         placeholder:"Phone (optional)",
-        style:{flex:1,padding:"14px 12px",border:"none",outline:"none",fontSize:14,fontFamily:"Outfit,sans-serif",color:TXT,background:"transparent"}
+        style:{flex:1,padding:"14px 12px",border:"none",outline:"none",fontSize:14,fontFamily:"Montserrat,sans-serif",color:TXT,background:"transparent"}
       })
     ),
     open&&React.createElement(React.Fragment,null,
       React.createElement("div",{onClick:function(){setOpen(false);},style:{position:"fixed",inset:0,background:"rgba(0,0,0,.4)",zIndex:200}}),
       React.createElement("div",{style:{position:"fixed",bottom:0,left:0,right:0,background:W,zIndex:210,borderRadius:"16px 16px 0 0",maxHeight:"70vh",display:"flex",flexDirection:"column",boxShadow:"0 -8px 40px rgba(0,0,0,.2)"}},
         React.createElement("div",{style:{padding:"16px 16px 8px",flexShrink:0}},
-          React.createElement("div",{style:{fontSize:15,fontWeight:600,color:TXT,fontFamily:"Outfit,sans-serif",marginBottom:10,textAlign:"center"}},"Select country"),
+          React.createElement("div",{style:{fontSize:15,fontWeight:600,color:TXT,fontFamily:"Montserrat,sans-serif",marginBottom:10,textAlign:"center"}},"Select country"),
           React.createElement("input",{
             autoFocus:true,value:query,
             onChange:function(e){setQuery(e.target.value);},
             placeholder:"Search country...",
-            style:{width:"100%",padding:"10px 14px",border:"1px solid "+BRDCLR,borderRadius:8,fontSize:14,fontFamily:"Outfit,sans-serif",color:TXT,background:BG,outline:"none",boxSizing:"border-box"}
+            style:{width:"100%",padding:"10px 14px",border:"1px solid "+BRDCLR,borderRadius:8,fontSize:14,fontFamily:"Montserrat,sans-serif",color:TXT,background:BG,outline:"none",boxSizing:"border-box"}
           })
         ),
         React.createElement("div",{style:{overflowY:"auto",WebkitOverflowScrolling:"touch",paddingBottom:20}},
@@ -576,8 +288,8 @@ function PhoneInput(p){
               style:{display:"flex",alignItems:"center",gap:12,padding:"13px 16px",borderBottom:"1px solid #f0f0f0",cursor:"pointer",background:country.n===c.n?"#f5f5f5":W,WebkitTapHighlightColor:"transparent"}
             },
               React.createElement("span",{style:{fontSize:20,lineHeight:1,flexShrink:0}},c.f),
-              React.createElement("span",{style:{flex:1,fontSize:14,color:TXT,fontFamily:"Outfit,sans-serif"}},c.n),
-              React.createElement("span",{style:{fontSize:13,color:MID,fontFamily:"Outfit,sans-serif",fontWeight:500}},c.d)
+              React.createElement("span",{style:{flex:1,fontSize:14,color:TXT,fontFamily:"Montserrat,sans-serif"}},c.n),
+              React.createElement("span",{style:{fontSize:13,color:MID,fontFamily:"Montserrat,sans-serif",fontWeight:500}},c.d)
             );
           })
         )
@@ -597,7 +309,7 @@ function DiscountSection(p){
     setTimeout(function(){setOpen(false);},1500);
   }
   if(!open)return React.createElement("div",{style:{marginBottom:20}},
-    React.createElement("button",{onClick:function(){setOpen(true);},style:{display:"flex",alignItems:"center",gap:8,padding:"12px 20px",border:"1px solid "+BRDCLR,borderRadius:22,background:W,fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"Outfit,sans-serif",color:TXT}},
+    React.createElement("button",{onClick:function(){setOpen(true);},style:{display:"flex",alignItems:"center",gap:8,padding:"12px 20px",border:"1px solid "+BRDCLR,borderRadius:22,background:W,fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"Montserrat,sans-serif",color:TXT}},
       React.createElement("svg",{width:14,height:14,viewBox:"0 0 24 24",fill:"none",stroke:TXT,strokeWidth:2},
         React.createElement("rect",{x:2,y:7,width:20,height:14,rx:2}),
         React.createElement("path",{d:"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"})
@@ -606,20 +318,20 @@ function DiscountSection(p){
     )
   );
   return React.createElement("div",{style:{marginBottom:20,padding:"16px",background:BG,borderRadius:8,border:"1px solid "+BRDCLR}},
-    React.createElement("div",{style:{fontSize:13,fontWeight:600,color:TXT,marginBottom:10,fontFamily:"Outfit,sans-serif"}},"Discount code"),
+    React.createElement("div",{style:{fontSize:13,fontWeight:600,color:TXT,marginBottom:10,fontFamily:"Montserrat,sans-serif"}},"Discount code"),
     React.createElement("div",{style:{display:"flex",gap:8}},
       React.createElement("input",{
         value:val,
         onChange:function(e){setVal(e.target.value);setResult(null);},
         placeholder:"Enter code",
         autoFocus:true,
-        style:{flex:1,padding:"11px 14px",border:"1px solid "+(result==="error"?"#e53e3e":result==="ok"?"#38a169":BRDCLR),borderRadius:6,fontSize:14,fontFamily:"Outfit,sans-serif",background:W,color:TXT,outline:"none"}
+        style:{flex:1,padding:"11px 14px",border:"1px solid "+(result==="error"?"#e53e3e":result==="ok"?"#38a169":BRDCLR),borderRadius:6,fontSize:14,fontFamily:"Montserrat,sans-serif",background:W,color:TXT,outline:"none"}
       }),
-      React.createElement("button",{onClick:apply,style:{padding:"11px 16px",background:TXT,color:W,border:"none",borderRadius:6,fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"Outfit,sans-serif"}},"Apply")
+      React.createElement("button",{onClick:apply,style:{padding:"11px 16px",background:TXT,color:W,border:"none",borderRadius:6,fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"Montserrat,sans-serif"}},"Apply")
     ),
     result==="error"&&React.createElement("div",{style:{fontSize:12,color:"#e53e3e",marginTop:6}},"Invalid or expired discount code."),
     result==="ok"&&React.createElement("div",{style:{fontSize:12,color:"#38a169",marginTop:6,fontWeight:600}},"Discount applied!"),
-    React.createElement("button",{onClick:function(){setOpen(false);setVal("");setResult(null);},style:{marginTop:8,background:"none",border:"none",cursor:"pointer",fontSize:12,color:TXT,textDecoration:"underline",fontFamily:"Outfit,sans-serif",padding:0}},"Cancel")
+    React.createElement("button",{onClick:function(){setOpen(false);setVal("");setResult(null);},style:{marginTop:8,background:"none",border:"none",cursor:"pointer",fontSize:12,color:TXT,textDecoration:"underline",fontFamily:"Montserrat,sans-serif",padding:0}},"Cancel")
   );
 }
 
@@ -640,9 +352,9 @@ function COModal(props){
   var sub=cart.reduce(function(s,i){var p=byId(i.id);return s+(p?p.price*i.qty:0);},0);
   var ship=sub>250?0:18;var tot=sub+ship;
   var W="#FFFFFF";var BG="#F5F5F5";var BRDCLR="#D9D9D9";var TXT="#1A1A1A";var MID="#717171";
-  var fldStyle={width:"100%",padding:"14px 16px",border:"1px solid "+BRDCLR,borderRadius:8,fontSize:14,fontFamily:"Outfit,sans-serif",background:W,color:TXT,outline:"none",boxSizing:"border-box"};
+  var fldStyle={width:"100%",padding:"14px 16px",border:"1px solid "+BRDCLR,borderRadius:8,fontSize:14,fontFamily:"Montserrat,sans-serif",background:W,color:TXT,outline:"none",boxSizing:"border-box"};
   var Fld=function(fp){return React.createElement("input",{type:fp.t||"text",placeholder:fp.ph,required:fp.req,style:fldStyle,onFocus:function(e){var el=e.target as HTMLInputElement;el.style.border="2px solid "+TXT;el.style.padding="13px 15px";},onBlur:function(e){var el=e.target as HTMLInputElement;el.style.border="1px solid "+BRDCLR;el.style.padding="14px 16px";}});};
-  var Sec=function(sp){return React.createElement("div",{style:{marginBottom:28}},React.createElement("h3",{style:{fontSize:20,fontWeight:700,color:TXT,marginBottom:16,fontFamily:"Outfit,sans-serif"}},sp.title),sp.children);};
+  var Sec=function(sp){return React.createElement("div",{style:{marginBottom:28}},React.createElement("h3",{style:{fontSize:20,fontWeight:700,color:TXT,marginBottom:16,fontFamily:"Montserrat,sans-serif"}},sp.title),sp.children);};
   var PayOpt=function(pp){return React.createElement("div",{onClick:function(){setPayMethod(pp.id);},style:{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"14px 16px",border:"1px solid "+(payMethod===pp.id?TXT:BRDCLR),borderRadius:payMethod===pp.id&&pp.id==="card"?"8px 8px 0 0":8,background:W,cursor:"pointer",marginBottom:payMethod===pp.id&&pp.id!=="card"?0:-1}},
     React.createElement("div",{style:{display:"flex",alignItems:"center",gap:12}},
       React.createElement("div",{style:{width:20,height:20,borderRadius:"50%",border:"2px solid "+(payMethod===pp.id?TXT:BRDCLR),display:"flex",alignItems:"center",justifyContent:"center"}},
@@ -653,8 +365,8 @@ function COModal(props){
         pp.sub&&React.createElement("div",{style:{fontSize:12,color:MID}},pp.sub)
       )
     ),
-    React.createElement("div",{style:{fontSize:13,fontWeight:700,color:pp.color||TXT,fontFamily:pp.font||"Outfit,sans-serif",letterSpacing:pp.ls||0}},
-      pp.badge==="SHOPPAY_BADGE"?React.createElement("span",{style:{fontFamily:"Outfit,sans-serif",fontWeight:800,fontSize:16,color:"#5A31F4",letterSpacing:".5px"}},"shop"):pp.badge==="APPLEPAY_BADGE"?React.createElement("div",{style:{display:"flex",alignItems:"center",gap:4,color:"#000"}},
+    React.createElement("div",{style:{fontSize:13,fontWeight:700,color:pp.color||TXT,fontFamily:pp.font||"Montserrat,sans-serif",letterSpacing:pp.ls||0}},
+      pp.badge==="SHOPPAY_BADGE"?React.createElement("span",{style:{fontFamily:"Montserrat,sans-serif",fontWeight:800,fontSize:16,color:"#5A31F4",letterSpacing:".5px"}},"shop"):pp.badge==="APPLEPAY_BADGE"?React.createElement("div",{style:{display:"flex",alignItems:"center",gap:4,color:"#000"}},
         React.createElement("svg",{width:14,height:17,viewBox:"0 0 814 1000",fill:"currentColor"},
           React.createElement("path",{d:"M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.3-150.3-110.3C161.1 731.5 116.1 626.7 116.1 526c0-169.2 109.8-258.3 220-258.3 55.9 0 102.3 36.6 137.2 36.6 33.5 0 85.5-38.8 148.7-38.8 23.5.1 108.2 2.6 168.7 71.4zm-251.4-186.2c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"})
         ),
@@ -679,33 +391,33 @@ function COModal(props){
         ),
         React.createElement("div",{style:{background:"#f9f9f9",padding:"20px 24px",borderTop:"1px solid "+BRDCLR}},
           React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}},
-            React.createElement("div",{style:{fontSize:11,letterSpacing:"0.14em",textTransform:"uppercase",color:MID,fontFamily:"Outfit,sans-serif"}},"Receipt"),
-            React.createElement("div",{style:{fontSize:13,fontWeight:700,color:TXT,fontFamily:"Outfit,sans-serif"}},ordNum)
+            React.createElement("div",{style:{fontSize:11,letterSpacing:"0.14em",textTransform:"uppercase",color:MID,fontFamily:"Montserrat,sans-serif"}},"Receipt"),
+            React.createElement("div",{style:{fontSize:13,fontWeight:700,color:TXT,fontFamily:"Montserrat,sans-serif"}},ordNum)
           ),
           cart.map(function(item){var p=byId(item.id);if(!p)return null;return React.createElement("div",{key:item.id,style:{display:"flex",gap:10,marginBottom:10,alignItems:"center"}},
             React.createElement("img",{src:imageSrc(p.imgs[0]),style:{width:44,height:44,objectFit:"cover",borderRadius:4,border:"1px solid "+BRDCLR},alt:""}),
-            React.createElement("div",{style:{flex:1,fontFamily:"Outfit,sans-serif"}},
+            React.createElement("div",{style:{flex:1,fontFamily:"Montserrat,sans-serif"}},
               React.createElement("div",{style:{fontSize:13,fontWeight:500,color:TXT}},p.n),
               React.createElement("div",{style:{fontSize:12,color:MID}},p.v+" x"+item.qty)
             ),
-            React.createElement("div",{style:{fontSize:13,fontWeight:500,color:TXT,fontFamily:"Outfit,sans-serif"}},"EUR "+(p.price*item.qty))
+            React.createElement("div",{style:{fontSize:13,fontWeight:500,color:TXT,fontFamily:"Montserrat,sans-serif"}},"EUR "+(p.price*item.qty))
           );}),
           React.createElement("div",{style:{borderTop:"1px solid "+BRDCLR,paddingTop:10,marginTop:6}}),
-          React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:13,color:MID,marginBottom:3,fontFamily:"Outfit,sans-serif"}},React.createElement("span",null,T.sub),React.createElement("span",null,"EUR "+sub)),
-          React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:13,color:MID,marginBottom:10,fontFamily:"Outfit,sans-serif"}},React.createElement("span",null,T.ship),React.createElement("span",null,ship===0?"Free":"EUR 18")),
-          React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:15,fontWeight:700,color:TXT,marginBottom:14,fontFamily:"Outfit,sans-serif"}},React.createElement("span",null,T.total),React.createElement("span",null,"EUR "+tot)),
-          React.createElement("div",{style:{fontSize:12,color:MID,marginBottom:3,fontFamily:"Outfit,sans-serif"}},"Estimated delivery: "+etaStr),
-          React.createElement("div",{style:{fontSize:12,color:MID,marginBottom:16,fontFamily:"Outfit,sans-serif"}},"Confirmation sent to your email."),
-          React.createElement("button",{onClick:onClose,style:{width:"100%",padding:"13px",background:TXT,color:W,border:"none",borderRadius:8,fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"Outfit,sans-serif"}},T.contBrowse)
+          React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:13,color:MID,marginBottom:3,fontFamily:"Montserrat,sans-serif"}},React.createElement("span",null,T.sub),React.createElement("span",null,"EUR "+sub)),
+          React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:13,color:MID,marginBottom:10,fontFamily:"Montserrat,sans-serif"}},React.createElement("span",null,T.ship),React.createElement("span",null,ship===0?"Free":"EUR 18")),
+          React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:15,fontWeight:700,color:TXT,marginBottom:14,fontFamily:"Montserrat,sans-serif"}},React.createElement("span",null,T.total),React.createElement("span",null,"EUR "+tot)),
+          React.createElement("div",{style:{fontSize:12,color:MID,marginBottom:3,fontFamily:"Montserrat,sans-serif"}},"Estimated delivery: "+etaStr),
+          React.createElement("div",{style:{fontSize:12,color:MID,marginBottom:16,fontFamily:"Montserrat,sans-serif"}},"Confirmation sent to your email."),
+          React.createElement("button",{onClick:onClose,style:{width:"100%",padding:"13px",background:TXT,color:W,border:"none",borderRadius:8,fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"Montserrat,sans-serif"}},T.contBrowse)
         )
       )
     );
   }
   return React.createElement("div",{onClick:onClose,style:{position:"fixed",inset:0,background:"rgba(0,0,0,.5)",zIndex:280,display:"flex",alignItems:"flex-start",justifyContent:"center",overflowY:"auto",animation:"fadeIn .2s ease"}},
-    React.createElement("div",{onClick:function(e){e.stopPropagation();},style:{background:W,width:"100%",maxWidth:520,minHeight:"100%",position:"relative",fontFamily:"Outfit,sans-serif"}} as any,
+    React.createElement("div",{onClick:function(e){e.stopPropagation();},style:{background:W,width:"100%",maxWidth:520,minHeight:"100%",position:"relative",fontFamily:"Montserrat,sans-serif"}} as any,
       React.createElement("button",{onClick:onClose,style:{position:"absolute",top:16,right:16,background:"none",border:"none",cursor:"pointer",fontSize:24,color:MID,zIndex:1,lineHeight:1,padding:4}},"x"),
       React.createElement("div",{style:{background:BG,borderBottom:"1px solid "+BRDCLR,padding:"0 20px"}},
-        React.createElement("button",{onClick:function(){setSummOpen(function(v){return !v;});},style:{width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 0",background:"none",border:"none",cursor:"pointer",fontFamily:"Outfit,sans-serif"}},
+        React.createElement("button",{onClick:function(){setSummOpen(function(v){return !v;});},style:{width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 0",background:"none",border:"none",cursor:"pointer",fontFamily:"Montserrat,sans-serif"}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,fontSize:14,color:TXT,fontWeight:500}},
             React.createElement("span",null,"Summary & Discount Code"),
             React.createElement("span",{style:{transition:"transform .3s",display:"inline-block",transform:summOpen?"rotate(180deg)":"rotate(0deg)"}},"v")
@@ -730,15 +442,15 @@ function COModal(props){
             React.createElement("div",{style:{display:"flex",justifyContent:"space-between",fontSize:15,fontWeight:700,color:TXT}},React.createElement("span",null,"Total"),React.createElement("span",null,"EUR "+tot))
           ),
           React.createElement("div",{style:{display:"flex",gap:8,marginTop:12}},
-            React.createElement("input",{type:"text",placeholder:"Discount code",style:{flex:1,padding:"11px 14px",border:"1px solid "+BRDCLR,borderRadius:6,fontSize:13,fontFamily:"Outfit,sans-serif",background:W,color:TXT,outline:"none"}}),
-            React.createElement("button",{style:{padding:"11px 16px",background:TXT,color:W,border:"none",borderRadius:6,fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"Outfit,sans-serif"}},"Apply")
+            React.createElement("input",{type:"text",placeholder:"Discount code",style:{flex:1,padding:"11px 14px",border:"1px solid "+BRDCLR,borderRadius:6,fontSize:13,fontFamily:"Montserrat,sans-serif",background:W,color:TXT,outline:"none"}}),
+            React.createElement("button",{style:{padding:"11px 16px",background:TXT,color:W,border:"none",borderRadius:6,fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"Montserrat,sans-serif"}},"Apply")
           )
         )
       ),
       React.createElement("div",{style:{padding:"24px 20px"}},
         React.createElement("div",{style:{marginBottom:20}},
           React.createElement("div",{style:{fontSize:12,color:MID,textAlign:"center",marginBottom:12,letterSpacing:"0.05em"}},"Express checkout"),
-          React.createElement("button",{style:{width:"100%",padding:"12px",background:"#5A31F4",color:W,border:"none",borderRadius:6,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"Outfit,sans-serif",marginBottom:8,display:"flex",alignItems:"center",justifyContent:"center",gap:8}},React.createElement("svg",{width:40,height:20,viewBox:"0 0 80 32",fill:"white"},React.createElement("text",{x:4,y:23,fontFamily:"Outfit,sans-serif",fontWeight:700,fontSize:22},"shop"))),
+          React.createElement("button",{style:{width:"100%",padding:"12px",background:"#5A31F4",color:W,border:"none",borderRadius:6,fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"Montserrat,sans-serif",marginBottom:8,display:"flex",alignItems:"center",justifyContent:"center",gap:8}},React.createElement("svg",{width:40,height:20,viewBox:"0 0 80 32",fill:"white"},React.createElement("text",{x:4,y:23,fontFamily:"Montserrat,sans-serif",fontWeight:700,fontSize:22},"shop"))),
           React.createElement("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}},
             React.createElement("button",{onClick:function(){setPayMethod("paypal");},style:{padding:"10px 6px",background:"#FFC439",border:payMethod==="paypal"?"2px solid #003087":"2px solid transparent",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",height:46,flex:1}},
               React.createElement("span",{style:{fontFamily:"Arial,Helvetica,sans-serif",fontWeight:800,fontSize:16,letterSpacing:".3px"}},React.createElement("span",{style:{color:"#003087"}},"Pay"),React.createElement("span",{style:{color:"#009CDE"}},"Pal"))
@@ -890,7 +602,7 @@ function COModal(props){
         ),
         React.createElement("button",{onClick:function(){onDone();setDone(true);},style:{
   width:"100%",padding:"16px",border:"none",borderRadius:6,fontSize:16,fontWeight:700,
-  cursor:"pointer",fontFamily:"Outfit,sans-serif",letterSpacing:"0.02em",marginBottom:12,
+  cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"0.02em",marginBottom:12,
   transition:"all .3s",
   background:payMethod==="applepay"?"#000":payMethod==="shopay"?"#5A31F4":payMethod==="paypal"?"#FFC439":payMethod==="klarna"?"#FFB3C7":payMethod==="zip"?"#AA8FF0":payMethod==="afterpay"?"#B2FCE4":"#1A1A1A",
   color:payMethod==="paypal"||payMethod==="klarna"||payMethod==="zip"||payMethod==="afterpay"?"#1A1A1A":"#fff"
@@ -919,7 +631,7 @@ function Home(props){
           React.createElement("p",{style:{marginTop:16,fontSize:mob?14:15,lineHeight:1.8,color:C.txt2,maxWidth:mob?"100%":420}},T.heroSub),
           React.createElement("div",{style:{marginTop:20,display:"flex",gap:12,flexWrap:"wrap"}},
             React.createElement(Btn,{ch:T.cta[0],onClick:function(){nav("shop");},C:C}),
-            React.createElement("button",{onClick:function(){nav("about");},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,fontFamily:"Outfit,sans-serif",textDecoration:"underline",textUnderlineOffset:4,color:C.mid}},T.cta[1])
+            React.createElement("button",{onClick:function(){nav("about");},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,fontFamily:"Montserrat,sans-serif",textDecoration:"underline",textUnderlineOffset:4,color:C.mid}},T.cta[1])
           )
         ),
         React.createElement("div",{style:{display:"flex",gap:mob?20:32,marginTop:mob?26:0}},
@@ -954,7 +666,7 @@ function Home(props){
       React.createElement("div",{style:{maxWidth:1480,margin:"0 auto"}},
         React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:32}},
           React.createElement("div",null,React.createElement(Kick,{txt:"Selected pieces",C:C}),React.createElement("h2",{className:"pf",style:{fontSize:mob?30:tab?46:64,lineHeight:.95,letterSpacing:"-.02em",color:C.txt}},React.createElement("em",null,T.featH))),
-          !mob&&React.createElement("button",{onClick:function(){nav("shop");},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,textDecoration:"underline",textUnderlineOffset:4,fontFamily:"Outfit,sans-serif",color:C.mid}},"View all ->")
+          !mob&&React.createElement("button",{onClick:function(){nav("shop");},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,textDecoration:"underline",textUnderlineOffset:4,fontFamily:"Montserrat,sans-serif",color:C.mid}},"View all ->")
         ),
         React.createElement("div",{style:{display:"grid",gridTemplateColumns:mob?"1fr 1fr":tab?"1fr 1fr 1fr":"repeat(3,1fr)",gap:mob?14:22}},
           feat.filter(function(p){return p&&p.id&&p.imgs;}).map(function(p){return React.createElement(PC,{key:p.id,p:p,onClick:function(){nav("product",p.id);},mob:mob,C:C});})
@@ -969,7 +681,7 @@ function Home(props){
         React.createElement("div",null,
           React.createElement("h2",{className:"pf",style:{fontSize:mob?24:tab?30:44,lineHeight:1.05,marginBottom:14,color:"#EDE8DC"}},React.createElement("em",null,T.atelierH)),
           React.createElement("p",{style:{fontSize:mob?13.5:14,lineHeight:1.8,color:"rgba(237,232,220,.7)",maxWidth:400,marginBottom:20}},T.atelierB),
-          React.createElement("button",{onClick:function(){nav("about");},style:{background:"none",border:"none",borderBottom:"1px solid rgba(237,232,220,.35)",paddingBottom:4,cursor:"pointer",fontSize:11,letterSpacing:"0.2em",textTransform:"uppercase",color:"#EDE8DC",fontFamily:"Outfit,sans-serif"}},T.readStory)
+          React.createElement("button",{onClick:function(){nav("about");},style:{background:"none",border:"none",borderBottom:"1px solid rgba(237,232,220,.35)",paddingBottom:4,cursor:"pointer",fontSize:11,letterSpacing:"0.2em",textTransform:"uppercase",color:"#EDE8DC",fontFamily:"Montserrat,sans-serif"}},T.readStory)
         ),
         React.createElement("div",{style:{fontSize:10,letterSpacing:"0.16em",textTransform:"uppercase",color:"rgba(237,232,220,.3)"}},"Every piece signed, dated, numbered.")
       )
@@ -990,7 +702,7 @@ function Home(props){
     React.createElement("section",{style:{padding:("48px 0"),background:C.sur,borderTop:"1px solid "+C.brd,borderBottom:"1px solid "+C.brd}},
       React.createElement("div",{style:{maxWidth:1480,margin:"0 auto",padding:("0 "+px+"px 22px"),display:"flex",justifyContent:"space-between",alignItems:"flex-end"}},
         React.createElement("div",null,React.createElement(Kick,{txt:"Newly out of the atelier",C:C}),React.createElement("h2",{className:"pf",style:{fontSize:mob?26:44,lineHeight:.95,color:C.txt,fontStyle:"italic"}},T.newH)),
-        React.createElement("button",{onClick:function(){nav("shop");},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,textDecoration:"underline",textUnderlineOffset:4,fontFamily:"Outfit,sans-serif",color:C.mid}},"See all ->")
+        React.createElement("button",{onClick:function(){nav("shop");},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,textDecoration:"underline",textUnderlineOffset:4,fontFamily:"Montserrat,sans-serif",color:C.mid}},"See all ->")
       ),
       React.createElement("div",{style:{paddingLeft:px,overflowX:"auto",scrollbarWidth:"none"}},
         React.createElement("div",{style:{display:"flex",gap:16,paddingRight:px,paddingBottom:4}},
@@ -1049,9 +761,9 @@ function FilterDrawer(props){
     React.createElement("div",{onClick:onClose,style:{position:"fixed",inset:0,background:"rgba(0,0,0,.45)",zIndex:80}}),
     React.createElement("div",{style:{position:"fixed",bottom:0,left:0,right:0,background:C.sur,zIndex:90,borderRadius:"16px 16px 0 0",maxHeight:"80vh",display:"flex",flexDirection:"column",boxShadow:"0 -8px 40px rgba(0,0,0,.2)"}},
       React.createElement("div",{style:{padding:"16px 20px",borderBottom:"1px solid "+C.brd,display:"flex",justifyContent:"space-between",alignItems:"center",flexShrink:0}},
-        React.createElement("button",{onClick:onApply,style:{fontSize:13,color:C.terra,background:"none",border:"none",cursor:"pointer",fontFamily:"Outfit,sans-serif",fontWeight:600,letterSpacing:"0.05em"}},"Clear all"),
+        React.createElement("button",{onClick:onApply,style:{fontSize:13,color:C.terra,background:"none",border:"none",cursor:"pointer",fontFamily:"Montserrat,sans-serif",fontWeight:600,letterSpacing:"0.05em"}},"Clear all"),
         React.createElement("div",{className:"pf",style:{fontSize:18,color:C.txt}},"Filters"),
-        React.createElement("button",{onClick:onApply,style:{fontSize:13,color:C.txt,background:"none",border:"none",cursor:"pointer",fontFamily:"Outfit,sans-serif",fontWeight:600,letterSpacing:"0.05em"}},"Done")
+        React.createElement("button",{onClick:onApply,style:{fontSize:13,color:C.txt,background:"none",border:"none",cursor:"pointer",fontFamily:"Montserrat,sans-serif",fontWeight:600,letterSpacing:"0.05em"}},"Done")
       ),
       React.createElement("div",{style:{overflowY:"auto",padding:"0 20px 20px"}},
         React.createElement("div",{style:{paddingTop:16,marginBottom:8}},
@@ -1071,7 +783,7 @@ function FilterDrawer(props){
         )
       ),
       React.createElement("div",{style:{padding:"14px 20px",borderTop:"1px solid "+C.brd,flexShrink:0}},
-        React.createElement("button",{onClick:onApply,style:{width:"100%",padding:"15px",background:C.terra,color:"#fff",border:"none",borderRadius:8,fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"Outfit,sans-serif",letterSpacing:"0.05em"}},"Show results")
+        React.createElement("button",{onClick:onApply,style:{width:"100%",padding:"15px",background:C.terra,color:"#fff",border:"none",borderRadius:8,fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"Montserrat,sans-serif",letterSpacing:"0.05em"}},"Show results")
       )
     )
   );
@@ -1125,7 +837,7 @@ function ShopView(props){
           color:activeCount>0?"#fff":C.txt,
           border:"1.5px solid "+(activeCount>0?C.terra:C.brd),
           borderRadius:100,fontSize:12,letterSpacing:"0.14em",
-          textTransform:"uppercase",cursor:"pointer",fontFamily:"Outfit,sans-serif",
+          textTransform:"uppercase",cursor:"pointer",fontFamily:"Montserrat,sans-serif",
           fontWeight:500,transition:"all .25s"
         }},
           React.createElement("svg",{width:14,height:14,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2"},
@@ -1138,7 +850,7 @@ function ShopView(props){
         React.createElement("div",{style:{fontSize:12.5,color:C.muted}},
           filt.length+" of 11 pieces"
         ),
-        activeCount>0&&React.createElement("button",{onClick:function(){setFilters({colors:[],cols:[],newOnly:false});},style:{background:"none",border:"none",cursor:"pointer",fontSize:12,color:C.terra,fontFamily:"Outfit,sans-serif",textDecoration:"underline"}},
+        activeCount>0&&React.createElement("button",{onClick:function(){setFilters({colors:[],cols:[],newOnly:false});},style:{background:"none",border:"none",cursor:"pointer",fontSize:12,color:C.terra,fontFamily:"Montserrat,sans-serif",textDecoration:"underline"}},
           "Clear"
         )
       )
@@ -1148,7 +860,7 @@ function ShopView(props){
         !filt.length?React.createElement("div",{style:{textAlign:"center",padding:"64px 0",display:"flex",flexDirection:"column",alignItems:"center",gap:14}},
           React.createElement(Swirl,{s:48,color:C.muted,speed:28}),
           React.createElement("div",{className:"pf",style:{fontSize:26,color:C.txt}},T.noMatch),
-          React.createElement("button",{onClick:function(){setFilters({colors:[],cols:[],newOnly:false});},style:{marginTop:8,background:"none",border:"none",cursor:"pointer",fontSize:13,color:C.terra,textDecoration:"underline",fontFamily:"Outfit,sans-serif"}},"Clear filters")
+          React.createElement("button",{onClick:function(){setFilters({colors:[],cols:[],newOnly:false});},style:{marginTop:8,background:"none",border:"none",cursor:"pointer",fontSize:13,color:C.terra,textDecoration:"underline",fontFamily:"Montserrat,sans-serif"}},"Clear filters")
         ):React.createElement("div",{style:{display:"grid",gridTemplateColumns:mob?"1fr 1fr":tab?"1fr 1fr 1fr":"repeat(3,1fr)",gap:mob?14:22}},
           filt.filter(function(p){return p&&p.id&&p.imgs;}).map(function(p){return React.createElement(PC,{key:p.id,p:p,onClick:function(){nav("product",p.id);},mob:mob,C:C});})
         )
@@ -1168,9 +880,9 @@ function PDP(props){
   return React.createElement("div",{style:{background:C.bg}},
     lbv&&React.createElement(LB,{imgs:lbv.imgs,start:lbv.idx,onClose:function(){setLb(null);}}),
     React.createElement("div",{style:{maxWidth:1480,margin:"0 auto",padding:("16px "+px+"px 8px"),fontSize:11,letterSpacing:"0.15em",textTransform:"uppercase",color:C.muted}},
-      React.createElement("button",{onClick:function(){nav("home");},style:{background:"none",border:"none",cursor:"pointer",fontFamily:"Outfit,sans-serif",fontSize:11,letterSpacing:"0.15em",textTransform:"uppercase",color:C.muted}},"Home"),
+      React.createElement("button",{onClick:function(){nav("home");},style:{background:"none",border:"none",cursor:"pointer",fontFamily:"Montserrat,sans-serif",fontSize:11,letterSpacing:"0.15em",textTransform:"uppercase",color:C.muted}},"Home"),
       " - ",
-      React.createElement("button",{onClick:function(){nav("shop");},style:{background:"none",border:"none",cursor:"pointer",fontFamily:"Outfit,sans-serif",fontSize:11,letterSpacing:"0.15em",textTransform:"uppercase",color:C.muted}},"Shop"),
+      React.createElement("button",{onClick:function(){nav("shop");},style:{background:"none",border:"none",cursor:"pointer",fontFamily:"Montserrat,sans-serif",fontSize:11,letterSpacing:"0.15em",textTransform:"uppercase",color:C.muted}},"Shop"),
       " - ",
       React.createElement("span",{style:{color:C.txt}},p.n)
     ),
@@ -1201,7 +913,7 @@ function PDP(props){
           React.createElement("div",{style:{fontSize:11,color:C.muted,textAlign:"center",margin:"10px 0 20px",lineHeight:1.6}},T.shipNote),
           T.acc.map(function(a,i){
             return React.createElement("details",{key:i,style:{borderBottom:"1px solid "+C.brd}},
-              React.createElement("summary",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"15px 0",fontSize:11,letterSpacing:"0.16em",textTransform:"uppercase",fontWeight:500,color:C.txt,fontFamily:"Outfit,sans-serif",cursor:"pointer"}},a[0],React.createElement("span",{style:{fontSize:18,fontWeight:300,color:C.muted}},"+") ),
+              React.createElement("summary",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"15px 0",fontSize:11,letterSpacing:"0.16em",textTransform:"uppercase",fontWeight:500,color:C.txt,fontFamily:"Montserrat,sans-serif",cursor:"pointer"}},a[0],React.createElement("span",{style:{fontSize:18,fontWeight:300,color:C.muted}},"+") ),
               React.createElement("div",{style:{padding:"11px 0 16px",fontSize:13.5,lineHeight:1.75,color:C.txt2}},a[1]||p.mat)
             );
           })
@@ -1336,10 +1048,10 @@ export default function App(){
   var coos=useState(false);var coOpen=coos[0],setCoOpen=coos[1];
   var ms=useState(false);var menuOpen=ms[0],setMenuOpen=ms[1];
   var ths=useState("dark");var theme=ths[0],setTheme=ths[1];
-  var ls=useState("EN");var lang=ls[0],setLang=ls[1];
+  var ls=useState<ShopLocaleCode>("EN");var lang=ls[0],setLang=ls[1];
   var bp=useW();var mob=bp.mob;var tab=bp.tab;
   var C=theme==="dark"?DARK:LIGHT;
-  var T=LANGS[lang];
+  var T=SHOP_LOCALES[lang];
   var px=mob?16:tab?28:48;
 
   useEffect(function(){
@@ -1374,7 +1086,7 @@ export default function App(){
             React.createElement("span",{style:{display:"block",width:22,height:1.5,background:C.txt}}),
             !menuOpen&&React.createElement("span",{style:{display:"block",width:22,height:1.5,background:C.txt}})
           ):React.createElement("div",{style:{display:"flex",alignItems:"center",gap:26}},
-            T.nav.map(function(l,i){var r=["shop","about","contact"][i];return React.createElement("button",{key:r,onClick:function(){nav(r);},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,fontFamily:"Outfit,sans-serif",color:route===r?C.terra:C.txt,fontWeight:route===r?500:400,letterSpacing:"0.02em"}},l);})
+            T.nav.map(function(l,i){var r=["shop","about","contact"][i];return React.createElement("button",{key:r,onClick:function(){nav(r);},style:{background:"none",border:"none",cursor:"pointer",fontSize:13,fontFamily:"Montserrat,sans-serif",color:route===r?C.terra:C.txt,fontWeight:route===r?500:400,letterSpacing:"0.02em"}},l);})
           )
         ),
         React.createElement("button",{onClick:function(){nav("home");},style:{background:"none",border:"none",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}},
@@ -1382,7 +1094,7 @@ export default function App(){
         ),
         React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"flex-end",gap:mob?8:14}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:mob?4:5}},
-            ["EN","DE","HR"].map(function(l,i){return React.createElement("span",{key:l,style:{display:"flex",alignItems:"center",gap:mob?4:5}},i>0&&React.createElement("span",{style:{color:C.brd,fontSize:10}},"|"),React.createElement("button",{onClick:function(){setLang(l);},style:{background:"none",border:"none",cursor:"pointer",fontSize:mob?10:11,fontFamily:"Outfit,sans-serif",fontWeight:lang===l?600:400,color:lang===l?C.terra:C.muted,letterSpacing:"0.08em",transition:"color .2s"}},l));})
+            (Object.keys(SHOP_LOCALES) as ShopLocaleCode[]).map(function(l,i){return React.createElement("span",{key:l,style:{display:"flex",alignItems:"center",gap:mob?4:5}},i>0&&React.createElement("span",{style:{color:C.brd,fontSize:10}},"|"),React.createElement("button",{onClick:function(){setLang(l);},style:{background:"none",border:"none",cursor:"pointer",fontSize:mob?10:11,fontFamily:"Montserrat,sans-serif",fontWeight:lang===l?600:400,color:lang===l?C.terra:C.muted,letterSpacing:"0.08em",transition:"color .2s"}},l));})
           ),
           React.createElement("button",{onClick:function(){setTheme(function(t){return t==="dark"?"light":"dark";});},style:{background:"none",border:"none",cursor:"pointer",color:C.mid,fontSize:16,lineHeight:1,display:"flex",alignItems:"center",transition:"color .2s"}},theme==="dark"?"o":"*"),
           React.createElement("button",{onClick:function(){setCartOpen(true);},style:{display:"flex",alignItems:"center",gap:5,background:"none",border:"none",cursor:"pointer",color:C.txt}},
@@ -1394,7 +1106,7 @@ export default function App(){
         )
       ),
       mob&&menuOpen&&React.createElement("div",{style:{background:C.sur,borderTop:"1px solid "+C.brd,padding:"18px 16px",display:"flex",flexDirection:"column",gap:16}},
-        T.nav.map(function(l,i){var r=["shop","about","contact"][i];return React.createElement("button",{key:r,onClick:function(){nav(r);},style:{background:"none",border:"none",cursor:"pointer",fontSize:17,fontFamily:"Outfit,sans-serif",color:C.txt,textAlign:"left",padding:"3px 0"}},l);}),
+        T.nav.map(function(l,i){var r=["shop","about","contact"][i];return React.createElement("button",{key:r,onClick:function(){nav(r);},style:{background:"none",border:"none",cursor:"pointer",fontSize:17,fontFamily:"Montserrat,sans-serif",color:C.txt,textAlign:"left",padding:"3px 0"}},l);}),
         React.createElement("a",{href:"https://instagram.com/b_bags_atelje",target:"_blank",rel:"noopener noreferrer",style:{fontSize:17,color:C.txt,textDecoration:"none"}},"Instagram")
       )
     ),
@@ -1415,7 +1127,7 @@ export default function App(){
           ),
           React.createElement("div",null,
             React.createElement("div",{style:{fontSize:10,letterSpacing:"0.18em",textTransform:"uppercase",opacity:.38,marginBottom:10}},"Atelier"),
-            T.ftLinks.map(function(x){return React.createElement("button",{key:x[1],onClick:function(){nav(x[1]);},style:{display:"block",background:"none",border:"none",cursor:"pointer",fontSize:13,fontFamily:"Outfit,sans-serif",color:"rgba(237,232,220,.65)",marginBottom:8,textAlign:"left",padding:0}},x[0]);})
+            T.ftLinks.map(function(x){return React.createElement("button",{key:x[1],onClick:function(){nav(x[1]);},style:{display:"block",background:"none",border:"none",cursor:"pointer",fontSize:13,fontFamily:"Montserrat,sans-serif",color:"rgba(237,232,220,.65)",marginBottom:8,textAlign:"left",padding:0}},x[0]);})
           ),
           React.createElement("div",null,
             React.createElement("div",{style:{fontSize:10,letterSpacing:"0.18em",textTransform:"uppercase",opacity:.38,marginBottom:10}},"Care"),

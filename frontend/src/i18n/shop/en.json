@@ -1,0 +1,295 @@
+{
+  "nav": [
+    "Shop",
+    "Atelier",
+    "Contact"
+  ],
+  "tick": "Handcrafted by Biljana Andjelkovic  *  Worldwide shipping  *  14-22 hours per piece  *  Unique Pieces  *  Croatia  *  Un filo alla volta  *  ",
+  "heroSub": "Each B.bags piece is crocheted by Biljana Andjelkovic in Croatia. Fourteen to twenty-two hours. One stitch after another.",
+  "cta": [
+    "Enter the shop ->",
+    "Our story"
+  ],
+  "introQ": "Small batches, unique pieces pieces - and a second life for vintage clasps found at antique markets along the Croatian coast.",
+  "meta": [
+    [
+      "Made to order",
+      "5-14 day lead time"
+    ],
+    [
+      "Materials",
+      "Cotton cord, silk, brass"
+    ],
+    [
+      "Ships from",
+      "Croatia, worldwide"
+    ]
+  ],
+  "featH": "The things we love most.",
+  "atelierH": "The atelier is a small room with tall windows.",
+  "atelierB": "Inside - a 1923 Singer, spools of cord in three dozen colours, vintage clasps, and a window onto an overgrown courtyard in Croatia.",
+  "readStory": "Read the story ->",
+  "swirlH": "We begin every piece at the centre.",
+  "swirlB": "The flap is crocheted in concentric circles from a single stitch. Three hours. Leaves a subtle raised swirl you will find yourself tracing.",
+  "newH": "Latest drops",
+  "vals": [
+    [
+      "By a single pair of hands",
+      "No workshops. Each bag carries the signature of Biljana Andjelkovic."
+    ],
+    [
+      "Slow on purpose",
+      "A rushed stitch is a stitch undone six months from now."
+    ],
+    [
+      "Unique Bag - truly unique",
+      "Each piece is one of a kind. Once sold, it is gone. We never make the same bag twice."
+    ],
+    [
+      "Heirloom in mind",
+      "We design for the ten-year photograph, not the one-day story."
+    ]
+  ],
+  "shopH": "The collection.",
+  "shopDesc": "Every piece made to order by Biljana Andjelkovic. Each ships with a handwritten note.",
+  "colLbl": "Colour",
+  "cf": {
+    "all": "All",
+    "neutral": "Neutrals",
+    "brown": "Browns",
+    "black": "Black",
+    "blue": "Blues",
+    "green": "Green",
+    "burgundy": "Burgundy",
+    "gold": "Gold"
+  },
+  "cof": {
+    "all": "All",
+    "Everyday": "Everyday",
+    "Occasion": "Occasion",
+    "Evening": "Evening",
+    "Signature": "Signature"
+  },
+  "newTag": "New",
+  "noMatch": "No pieces match.",
+  "craft": "hours of craft",
+  "addBasket": "Add to basket ->",
+  "shipNote": "Made to order  *  Ships 5-14 days  *  Free shipping over EUR 250",
+  "alsoIn": "Also in",
+  "tapView": "Tap to view",
+  "acc": [
+    [
+      "Materials & details",
+      null
+    ],
+    [
+      "Care",
+      "Spot-clean with damp cloth and neutral soap. Store filled with tissue paper."
+    ],
+    [
+      "Shipping & returns",
+      "DHL or UPS from Croatia. Free shipping over EUR 250. Custom orders are final sale."
+    ],
+    [
+      "Heritage",
+      "Hand-signed, dated and numbered by Biljana Andjelkovic on a brass plate inside. Comes with a personal handwritten note."
+    ]
+  ],
+  "relH": "You may also love",
+  "aRoomH": "A room, a Singer, a pair of hands.",
+  "story": [
+    "B.bags began as a hobby in Croatia - one bag, then two, then a commission from a friend-of-a-friend who saw it at a dinner in Zagreb.",
+    "The 1923 Singer was inherited. It still runs. Every lining is finished on it.",
+    "Biljana works in small batches and refuses to grow quickly. A bag that takes twenty hours cannot be made in two.",
+    "Each unique bag leaves the atelier signed, dated, numbered, with a handwritten note. We know where every one of them lives."
+  ],
+  "procH": "Four days, sometimes five.",
+  "proc": [
+    [
+      "Day 01",
+      "Materials",
+      "Cord chosen by hand. Colour matched against samples on the wall."
+    ],
+    [
+      "Day 02",
+      "The swirl",
+      "Signature flap begun from the centre, spiralling outward. Three hours."
+    ],
+    [
+      "Day 03",
+      "The body",
+      "Bag crocheted in one continuous piece. Hardware installed."
+    ],
+    [
+      "Day 04",
+      "Finishing",
+      "Lining sewn on the Singer. Signature plate. A personal note. A box."
+    ]
+  ],
+  "matH": "Nothing made in a hurry.",
+  "mat": [
+    [
+      "Cotton cord",
+      "From specialist mills. Dyed in small lots - no two are exactly alike."
+    ],
+    [
+      "Silks & linings",
+      "Satin from leftover stock at weaving houses - fabric that would otherwise be discarded."
+    ],
+    [
+      "Hardware",
+      "Solid brass push-locks. Evening frames are vintage, sourced one-of-one at antique markets."
+    ]
+  ],
+  "commH": "Commission a unique bag of your own.",
+  "commB": "Biljana makes a small number of bespoke pieces each year. Choose your cord, lining, or bring your own heirloom hardware.",
+  "commCta": "Begin a commission ->",
+  "corrH": "Write to the atelier.",
+  "corrB": "For bespoke orders, press enquiries, or simply to say hello - Biljana answers every letter personally within 48 hours.",
+  "flds": [
+    "Name",
+    "Email",
+    "Subject",
+    "Message"
+  ],
+  "subjs": [
+    "Bespoke commission",
+    "General enquiry",
+    "Press / editorial",
+    "Stockist / wholesale",
+    "Repair or care"
+  ],
+  "selPh": "Select...",
+  "msgPh": "Tell us what you have in mind...",
+  "sendBtn": "Send letter ->",
+  "cInfo": [
+    [
+      "The atelier",
+      "By appointment only",
+      "Visitors on Thursdays by arrangement."
+    ],
+    [
+      "Write",
+      "hello@bbags.atelier",
+      "Biljana replies to every letter."
+    ],
+    [
+      "Instagram",
+      "@b_bags_atelje",
+      "New unikats posted first to the feed."
+    ],
+    [
+      "Bespoke",
+      "From EUR 395",
+      "4-8 weeks. Include inspiration and heirloom details."
+    ]
+  ],
+  "sent": "Thank you.",
+  "sentB": "Your letter has reached the atelier. Biljana replies personally within 48 hours.",
+  "basket": "Your basket",
+  "selections": "Selections",
+  "emptyB": "A quiet basket.",
+  "nothingYet": "Nothing here yet.",
+  "sub": "Subtotal",
+  "ship": "Shipping",
+  "compl": "Complimentary",
+  "freeNote": "Free shipping over EUR 250. Ships in 5-14 days.",
+  "coBtn": "Checkout ->",
+  "coS": [
+    "Contact",
+    "Shipping",
+    "Payment"
+  ],
+  "coH": [
+    "A few details",
+    "Where shall it travel?",
+    "Almost yours"
+  ],
+  "co1": [
+    [
+      "Email",
+      "email",
+      "you@example.com"
+    ],
+    [
+      "Full name",
+      "text",
+      ""
+    ],
+    [
+      "Phone (optional)",
+      "tel",
+      ""
+    ]
+  ],
+  "co2": [
+    [
+      "Address",
+      "text",
+      ""
+    ],
+    [
+      "City",
+      "text",
+      ""
+    ],
+    [
+      "Postcode",
+      "text",
+      ""
+    ],
+    [
+      "Country",
+      "text",
+      "Croatia"
+    ]
+  ],
+  "co3": [
+    [
+      "Card number",
+      "text",
+      ""
+    ],
+    [
+      "Expires",
+      "text",
+      "MM/YY"
+    ],
+    [
+      "CVC",
+      "text",
+      ""
+    ]
+  ],
+  "contShip": "Continue to shipping ->",
+  "cont": "Continue ->",
+  "back": "<- Back",
+  "place": "Place order",
+  "stripe": "Demo checkout - click to simulate a completed order.",
+  "received": "Order received",
+  "grazie": "Thank you very much.",
+  "orderB": "Your unique bag enters the atelier schedule. A handwritten note from Biljana is on its way.",
+  "contBrowse": "Continue browsing",
+  "oLbl": "Your order",
+  "total": "Total",
+  "ftLinks": [
+    [
+      "All pieces",
+      "shop"
+    ],
+    [
+      "Our story",
+      "about"
+    ],
+    [
+      "Bespoke",
+      "contact"
+    ]
+  ],
+  "ftCare": [
+    "Shipping",
+    "Returns",
+    "Care guide"
+  ],
+  "ftCopy": "2025 B.bags  *  Biljana Andjelkovic  *  All pieces handmade in Croatia."
+}

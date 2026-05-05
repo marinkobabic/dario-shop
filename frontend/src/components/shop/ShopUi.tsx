@@ -44,7 +44,7 @@ function Btn(props){
   else{bg="transparent";color=h?C.terra:C.txt;border="1.5px solid "+C.brd;}
   return React.createElement("button",{onClick:onClick,onMouseEnter:function(){sh(true);},onMouseLeave:function(){sh(false);},
     style:{padding:"13px 24px",fontSize:11.5,letterSpacing:"0.18em",textTransform:"uppercase",fontWeight:500,
-      fontFamily:"Outfit,sans-serif",cursor:"pointer",transition:"all .3s",width:full?"100%":"auto",
+      fontFamily:"Montserrat,sans-serif",cursor:"pointer",transition:"all .3s",width:full?"100%":"auto",
       display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8,
       background:bg,color:color,border:border}},ch);
 }

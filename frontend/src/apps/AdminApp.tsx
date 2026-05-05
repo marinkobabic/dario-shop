@@ -1,12 +1,19 @@
 import { useState, useEffect } from "react";
-import { fetchProducts, saveProducts } from "../lib/catalogApi";
+import {
+  fetchAdminProducts,
+  loginAdmin,
+  saveAdminProducts,
+  type AdminCredentials,
+} from "../api/adminCatalogApi";
+import { clearAdminToken, getStoredAdminToken, storeAdminToken } from "../api/adminSession";
 import { C, COLLECTIONS, inp } from "../components/admin/adminConfig";
 import { Btn, Login, ProductForm } from "../components/admin/AdminUi";
+import { LoadingState } from "../components/common/LoadingState";
 import type { Product } from "../types/product";
 
 // ─────────────────────────────────────────────────────────────
-//  B.bags Admin Panel  |  Login: Admin / Admin123
-//  Uses the API so the shop reads the same product data.
+//  B.bags Admin Panel
+//  Uses protected admin API endpoints so the shop reads the same product data.
 // ─────────────────────────────────────────────────────────────
 
 type Toast = { msg: string; type: "ok" | "err" };
@@ -27,9 +34,9 @@ const INITIAL_PRODUCTS: Product[] = [
 
 // ── MAIN APP ──────────────────────────────────
 export default function App() {
-  const [auth, setAuth] = useState(false);
+  const [adminToken, setAdminToken] = useState<string | null>(() => getStoredAdminToken());
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(() => !getStoredAdminToken());
   const [editing, setEditing] = useState<Product | "new" | null>(null);
   const [search, setSearch] = useState("");
   const [col, setCol] = useState("All");
@@ -38,18 +45,38 @@ export default function App() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    fetchProducts()
-      .then(d => { if(d&&Array.isArray(d.products)) setProducts(d.products); })
-      .catch(() => {})
-      .finally(() => setReady(true));
-  }, []);
+    if (!adminToken) return;
+    let cancelled = false;
+    fetchAdminProducts(adminToken)
+      .then(d => { if(!cancelled&&d&&Array.isArray(d.products)) setProducts(d.products); })
+      .catch(() => { if(!cancelled){ clearAdminToken(); setAdminToken(null); } })
+      .finally(() => { if(!cancelled) setReady(true); });
+    return () => { cancelled = true; };
+  }, [adminToken]);
 
   function toast_(msg: string, type: Toast["type"]="ok") { setToast({msg,type}); setTimeout(()=>setToast(null),3000); }
 
+  async function handleLogin(credentials: AdminCredentials) {
+    const session = await loginAdmin(credentials);
+    storeAdminToken(session.token);
+    setReady(false);
+    setAdminToken(session.token);
+  }
+
+  function handleSignOut() {
+    clearAdminToken();
+    setReady(true);
+    setAdminToken(null);
+  }
+
   async function publish(next: Product[]) {
+    if (!adminToken) {
+      toast_("Sign in again before saving", "err");
+      return;
+    }
     setSaving(true);
     try {
-      const saved = await saveProducts(next);
+      const saved = await saveAdminProducts(adminToken, next);
       if(saved&&Array.isArray(saved.products)) setProducts(saved.products);
       toast_("Published — shop updated");
     } catch {
@@ -83,15 +110,15 @@ export default function App() {
     setProducts(arr); await publish(arr);
   }
 
-  if(!auth) return <Login onLogin={()=>setAuth(true)} />;
-  if(!ready) return <div style={{ minHeight:"100vh", background:C.bg, display:"flex", alignItems:"center", justifyContent:"center", color:C.mid }}>Loading…</div>;
+  if(!adminToken) return <Login onLogin={handleLogin} />;
+  if(!ready) return <LoadingState background={C.bg} color={C.mid} label="Loading..." />;
 
   const filtered = products
     .filter(p=>col==="All"||p.collection===col)
     .filter(p=>!search||`${p.name} ${p.variant} ${p.id}`.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div style={{ minHeight:"100vh", background:C.bg, color:C.txt, fontFamily:"Georgia,serif" }}>
+    <div style={{ minHeight:"100vh", background:C.bg, color:C.txt, fontFamily:"var(--ds-font-body)" }}>
       <style>{`
         @keyframes slideIn{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
         @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -128,7 +155,7 @@ export default function App() {
         </div>
         <div style={{ display:"flex", gap:8, alignItems:"center" }}>
           <span style={{ fontSize:11, color:C.mid }}>Changes publish instantly</span>
-          <Btn onClick={()=>setAuth(false)} bg={C.sur2} col={C.mid} style={{ border:`1px solid ${C.brd}`, fontSize:12, padding:"7px 14px" }}>Sign out</Btn>
+          <Btn onClick={handleSignOut} bg={C.sur2} col={C.mid} style={{ border:`1px solid ${C.brd}`, fontSize:12, padding:"7px 14px" }}>Sign out</Btn>
         </div>
       </div>
 
